@@ -1,0 +1,6 @@
+# Scripts de laboratorio
+
+Herramientas educativas de consulta y validación. Lee la ayuda y el código antes de
+ejecutarlas. Los scripts iniciales no modifican el estado del sistema.
+
+- [discovery](discovery/): inventario de comandos y tipos de salida.
