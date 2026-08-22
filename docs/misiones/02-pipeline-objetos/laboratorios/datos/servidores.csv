@@ -1,0 +1,9 @@
+Name,Environment,Status,CpuPercent,MemoryGB,Owner
+WEB-01,Production,Running,72,8,Commerce
+WEB-02,Production,Running,31,8,Commerce
+API-01,Production,Degraded,88,16,Commerce
+SQL-01,Production,Running,64,32,Data
+DEV-01,Development,Stopped,2,4,Engineering
+LAB-01,Lab,Running,6,4,
+FILE-01,Production,Degraded,47,16,Operations
+TEST-01,Test,Running,14,4,Quality

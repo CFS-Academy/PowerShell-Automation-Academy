@@ -15,6 +15,9 @@ observable y segura.
 1. [El despertar de la consola](docs/misiones/01-despertar-consola/index.md):
    historia, anatomía de los cmdlets y descubrimiento con `Get-Help`,
    `Get-Command` y `Get-Member`.
+2. [El poder del pipeline](docs/misiones/02-pipeline-objetos/index.md):
+   transformar objetos administrativos mediante filtrado, selección, orden,
+   medición y exportación verificable.
 
 ## Uso responsable
 

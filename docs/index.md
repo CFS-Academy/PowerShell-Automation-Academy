@@ -3,6 +3,7 @@
 ## Misiones disponibles
 
 1. [El despertar de la consola](misiones/01-despertar-consola/index.md)
+2. [El poder del pipeline](misiones/02-pipeline-objetos/index.md)
 
 ## Método
 

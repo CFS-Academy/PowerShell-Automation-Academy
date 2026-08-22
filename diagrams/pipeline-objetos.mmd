@@ -1,0 +1,10 @@
+flowchart LR
+    %% title: Transformación administrativa con el pipeline
+    Q[Consultar objetos] --> F[Filtrar<br/>Where-Object]
+    F --> O[Ordenar o agrupar]
+    O --> S[Seleccionar contrato<br/>Select-Object]
+    S --> E[Exportar datos]
+    S --> V[Formatear para humanos]
+    T[Tipo · propiedades · cantidad] -. verificar cada etapa .-> F
+    T -.-> O
+    T -.-> S
