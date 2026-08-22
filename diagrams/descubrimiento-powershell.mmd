@@ -1,0 +1,9 @@
+flowchart LR
+    %% title: Ciclo de descubrimiento administrativo en PowerShell
+    N[Necesidad administrativa] --> C[Get-Command<br/>descubrir]
+    C --> H[Get-Help<br/>comprender]
+    H --> Q[Consulta de solo lectura]
+    Q --> M[Get-Member<br/>explorar objetos]
+    M --> E[Evidencia y decisión]
+    E --> A[Automatización segura]
+    E -. nueva pregunta .-> C

@@ -12,7 +12,9 @@ observable y segura.
 
 ## Ruta
 
-La primera misión se incorporará mediante una rama y un pull request independiente.
+1. [El despertar de la consola](docs/misiones/01-despertar-consola/index.md):
+   historia, anatomía de los cmdlets y descubrimiento con `Get-Help`,
+   `Get-Command` y `Get-Member`.
 
 ## Uso responsable
 
