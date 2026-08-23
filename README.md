@@ -18,6 +18,9 @@ observable y segura.
 2. [El poder del pipeline](docs/misiones/02-pipeline-objetos/index.md):
    transformar objetos administrativos mediante filtrado, selección, orden,
    medición y exportación verificable.
+3. [Más allá del sistema de archivos](docs/misiones/03-proveedores-rutas/index.md):
+   administrar almacenes mediante proveedores, PSDrives y rutas seguras sin perder
+   de vista capacidades ni diferencias de plataforma.
 
 ## Uso responsable
 
