@@ -1,0 +1,12 @@
+flowchart LR
+    Q[Pregunta administrativa] --> D[Get-CimClass\nDescubrir contrato]
+    D --> P[Plan: espacio, clase,\npropiedades y filtro]
+    P --> S[CimSession\nDestino autorizado]
+    S --> I[Get-CimInstance\nCaptura de estado]
+    I --> E[Evidencia\nOrigen + UTC + resultado]
+    I --> X[Error por destino]
+    E --> C[Remove-CimSession]
+    X --> C
+    D -. método descubierto .-> A{¿Cambio autorizado?}
+    A -->|No| P
+    A -->|Sí, en otra operación| R[Control de cambio\ny validación posterior]

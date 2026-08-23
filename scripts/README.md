@@ -7,3 +7,4 @@ ejecutarlas. Los scripts iniciales no modifican el estado del sistema.
 - [pipeline](pipeline/): transformación y exportación verificable de inventarios.
 - [providers](providers/): inventario de rutas y proveedores sin modificar almacenes.
 - [reporting](reporting/): modelos canónicos e informes multiformato verificables.
+- [cim](cim/): validación preventiva de planes de consulta CIM.
