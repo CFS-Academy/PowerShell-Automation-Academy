@@ -1,0 +1,21 @@
+{
+  "Project": "Operation Aurora",
+  "Owner": "Platform Operations",
+  "BusinessQuestion": "What Windows versions and free disk capacity require attention?",
+  "Scope": ["SRV-LAB-01", "SRV-LAB-02"],
+  "DataClasses": ["Win32_OperatingSystem", "Win32_LogicalDisk"],
+  "OutputFormats": ["CSV", "JSONL"],
+  "IdentityMode": "ManagedIdentity",
+  "ReadOnly": true,
+  "Approved": true,
+  "ChangeTicket": "CHG-1201",
+  "BatchSize": 2,
+  "ThrottleLimit": 2,
+  "RetryCount": 1,
+  "TimeoutMinutes": 30,
+  "HasRollback": true,
+  "HasRunbook": true,
+  "HasRetentionPolicy": true,
+  "HasAcceptanceCriteria": true,
+  "HasPilotEvidence": true
+}

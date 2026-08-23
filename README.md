@@ -42,6 +42,8 @@ observable y segura.
     administrar identidad, confianza, privilegio y autorización sin secretos embebidos.
 11. [La torre de operaciones programadas](docs/misiones/11-operaciones-programadas/index.md):
     gobernar lotes, jobs, concurrencia y tareas programadas con evidencia por ejecución.
+12. [Operación Aurora](docs/misiones/12-operacion-aurora/index.md):
+    proyecto final para diseñar, pilotar y defender una operación administrativa completa.
 
 ## Uso responsable
 
