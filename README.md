@@ -36,6 +36,8 @@ observable y segura.
 8. [El arsenal modular](docs/misiones/08-funciones-modulos/index.md):
    crear funciones avanzadas componibles y empaquetarlas en módulos con una
    superficie pública explícita y versionada.
+9. [La sala de diagnóstico](docs/misiones/09-diagnostico/index.md):
+   clasificar errores, depurar con intención y producir evidencia estructurada.
 
 ## Uso responsable
 
