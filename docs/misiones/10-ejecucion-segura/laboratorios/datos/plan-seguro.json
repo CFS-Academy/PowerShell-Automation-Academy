@@ -1,0 +1,1 @@
+{"Purpose":"Reiniciar servicio de laboratorio","Owner":"Plataforma","ChangeTicket":"CHG-1042","ComputerName":["SRV-LAB-01","SRV-LAB-02"],"IdentityMode":"Integrated","SecretReference":"","Approved":true,"ReadOnly":false,"Rollback":"Restaurar estado previo","Validation":"Consultar estado del servicio"}

@@ -38,6 +38,8 @@ observable y segura.
    superficie pública explícita y versionada.
 9. [La sala de diagnóstico](docs/misiones/09-diagnostico/index.md):
    clasificar errores, depurar con intención y producir evidencia estructurada.
+10. [La bóveda de ejecución segura](docs/misiones/10-ejecucion-segura/index.md):
+    administrar identidad, confianza, privilegio y autorización sin secretos embebidos.
 
 ## Uso responsable
 
