@@ -1,0 +1,12 @@
+flowchart LR
+    %% title: Fábrica de informes desde un modelo canónico
+    O[Origen] --> M[Modelo canónico<br/>tipos · unidades · esquema]
+    M --> V[Format-Table/List<br/>vista humana]
+    M --> C[CSV<br/>tabla plana]
+    M --> J[JSON<br/>estructura]
+    M --> X[CLIXML<br/>fidelidad PowerShell]
+    M --> H[HTML<br/>presentación]
+    C --> Q[Reimportar y validar]
+    J --> Q
+    X --> Q
+    Q -. comparar .-> M

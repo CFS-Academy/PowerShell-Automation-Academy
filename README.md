@@ -21,6 +21,9 @@ observable y segura.
 3. [Más allá del sistema de archivos](docs/misiones/03-proveedores-rutas/index.md):
    administrar almacenes mediante proveedores, PSDrives y rutas seguras sin perder
    de vista capacidades ni diferencias de plataforma.
+4. [La fábrica de informes](docs/misiones/04-informes-formatos/index.md):
+   crear modelos canónicos y entregarlos como vistas, CSV, JSON, CLIXML o HTML con
+   cultura, tipos, unidades y validación explícitos.
 
 ## Uso responsable
 
