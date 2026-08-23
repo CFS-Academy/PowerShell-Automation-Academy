@@ -1,0 +1,9 @@
+flowchart LR
+ I[Identidad] --> A[Autenticación]
+ A --> Z[Autorización mínima]
+ Z --> P[Plan aprobado]
+ P --> W[ShouldProcess]
+ W --> E[Ejecución]
+ E --> V[Validación y evidencia]
+ S[Vault / sin contraseña] --> A
+ F[Firma y procedencia] --> P

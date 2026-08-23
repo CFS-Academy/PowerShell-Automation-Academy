@@ -11,6 +11,7 @@
 7. [La forja de scripts confiables](misiones/07-scripts-confiables/index.md)
 8. [El arsenal modular](misiones/08-funciones-modulos/index.md)
 9. [La sala de diagnóstico](misiones/09-diagnostico/index.md)
+10. [La bóveda de ejecución segura](misiones/10-ejecucion-segura/index.md)
 
 ## Método
 
