@@ -30,6 +30,9 @@ observable y segura.
 6. [El centro de operaciones remotas](docs/misiones/06-powershell-remoting/index.md):
    ejecutar administración uno-a-uno y uno-a-muchos con conexiones, sesiones,
    serialización, identidad y evidencia explícitas.
+7. [La forja de scripts confiables](docs/misiones/07-scripts-confiables/index.md):
+   convertir procedimientos en comandos reutilizables con parámetros, validación,
+   ayuda, alcance controlado y resultados verificables.
 
 ## Uso responsable
 

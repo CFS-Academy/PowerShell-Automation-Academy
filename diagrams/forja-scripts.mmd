@@ -1,0 +1,10 @@
+flowchart LR
+  P[Procedimiento] --> C[Contrato]
+  C --> I[Parámetros y tipos]
+  I --> V[Validación temprana]
+  V --> L[Lógica estable]
+  L --> O[Objetos]
+  O --> T[Pruebas]
+  T --> H[Get-Help]
+  H --> R[Script reutilizable]
+  V -. inválido .-> E[Error sin efectos]
