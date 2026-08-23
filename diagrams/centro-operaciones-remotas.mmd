@@ -1,0 +1,12 @@
+flowchart LR
+  O[Operador e identidad] --> C[Cliente PowerShell]
+  C -->|WSMan o SSH| L[Listener del destino]
+  L --> E[Endpoint autorizado]
+  E --> B[ScriptBlock]
+  B --> V[Objeto vivo en destino]
+  V --> S[Serialización]
+  S --> D[Captura deserializada]
+  D --> R[Resultado + PSComputerName + UTC]
+  L -. fallo .-> X[DNS / red / listener]
+  E -. fallo .-> Y[Autenticación / autorización]
+  R --> F[Cierre y evidencia]

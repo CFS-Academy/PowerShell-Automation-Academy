@@ -7,6 +7,7 @@
 3. [Más allá del sistema de archivos](misiones/03-proveedores-rutas/index.md)
 4. [La fábrica de informes](misiones/04-informes-formatos/index.md)
 5. [El observatorio CIM](misiones/05-administracion-cim/index.md)
+6. [El centro de operaciones remotas](misiones/06-powershell-remoting/index.md)
 
 ## Método
 
