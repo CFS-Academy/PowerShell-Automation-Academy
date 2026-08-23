@@ -12,6 +12,7 @@
 8. [El arsenal modular](misiones/08-funciones-modulos/index.md)
 9. [La sala de diagnóstico](misiones/09-diagnostico/index.md)
 10. [La bóveda de ejecución segura](misiones/10-ejecucion-segura/index.md)
+11. [La torre de operaciones programadas](misiones/11-operaciones-programadas/index.md)
 
 ## Método
 

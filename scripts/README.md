@@ -14,3 +14,4 @@ ejecutarlas. Los scripts iniciales no modifican el estado del sistema.
 Los módulos educativos reutilizables viven en [modules](../modules/).
 - [diagnostics](diagnostics/): ejecución por elemento con eventos JSON correlacionados.
 - [security](security/): validación sin ejecución de planes de cambio autorizados.
+- [operations](operations/): validación preventiva de lotes y programación.
