@@ -1,0 +1,8 @@
+flowchart LR
+  S[Script confiable] --> F[Función avanzada]
+  F --> P[Pipeline process]
+  P --> M[Ámbito del módulo]
+  M --> H[Helper privado]
+  M --> A[API pública explícita]
+  A --> D[Manifiesto y versión]
+  D --> T[Test + Import]

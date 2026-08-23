@@ -33,6 +33,9 @@ observable y segura.
 7. [La forja de scripts confiables](docs/misiones/07-scripts-confiables/index.md):
    convertir procedimientos en comandos reutilizables con parámetros, validación,
    ayuda, alcance controlado y resultados verificables.
+8. [El arsenal modular](docs/misiones/08-funciones-modulos/index.md):
+   crear funciones avanzadas componibles y empaquetarlas en módulos con una
+   superficie pública explícita y versionada.
 
 ## Uso responsable
 
