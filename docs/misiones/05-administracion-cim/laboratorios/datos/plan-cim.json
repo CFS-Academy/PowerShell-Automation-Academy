@@ -1,0 +1,9 @@
+{
+  "Purpose": "Inventario de sistema operativo para laboratorio",
+  "Namespace": "root/cimv2",
+  "ClassName": "Win32_OperatingSystem",
+  "Properties": ["Caption", "Version", "LastBootUpTime"],
+  "Filter": "",
+  "ComputerName": ["SRV-LAB-01", "SRV-LAB-02"],
+  "ReadOnly": true
+}

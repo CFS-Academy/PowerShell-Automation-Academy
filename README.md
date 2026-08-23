@@ -24,6 +24,9 @@ observable y segura.
 4. [La fábrica de informes](docs/misiones/04-informes-formatos/index.md):
    crear modelos canónicos y entregarlos como vistas, CSV, JSON, CLIXML o HTML con
    cultura, tipos, unidades y validación explícitos.
+5. [El observatorio CIM](docs/misiones/05-administracion-cim/index.md):
+   descubrir el modelo de administración de Windows, consultar inventario con filtros
+   eficientes y reutilizar sesiones sin convertir observación en cambio accidental.
 
 ## Uso responsable
 
