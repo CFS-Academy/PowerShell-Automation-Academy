@@ -1,0 +1,11 @@
+flowchart LR
+    %% title: Modelo de proveedores y rutas de PowerShell
+    P[Proveedor<br/>lógica y capacidades] --> D[PSDrive<br/>punto de entrada]
+    D --> R[Ruta<br/>absoluta o relativa]
+    R --> I[Elemento o contenedor]
+    I --> O[Objeto y propiedades]
+    F[FileSystem] --> P
+    E[Environment] --> P
+    V[Variable] --> P
+    W[Registry · Certificate<br/>según plataforma] --> P
+    C[Get-Help Provider<br/>Get-Member] -. descubre límites .-> P
