@@ -1,0 +1,12 @@
+flowchart LR
+  I[Inventario] --> B[Lotes]
+  B --> T[Throttle agregado]
+  T --> J[Jobs]
+  J --> W[Wait]
+  W --> R[Receive]
+  R --> C[Checkpoint]
+  C --> X{Fallo transitorio}
+  X -->|sí| Y[Reintento limitado]
+  X -->|no| E[Evidencia y alerta]
+  Y --> C
+  C --> M[Remove y retención]

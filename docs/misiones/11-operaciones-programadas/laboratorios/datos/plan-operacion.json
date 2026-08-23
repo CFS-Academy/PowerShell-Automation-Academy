@@ -1,0 +1,14 @@
+{
+  "Purpose": "Inventario nocturno de laboratorio",
+  "Owner": "Operaciones",
+  "ChangeTicket": "CHG-1101",
+  "ComputerName": ["SRV-LAB-01", "SRV-LAB-02"],
+  "BatchCount": 2,
+  "ThrottleLimit": 4,
+  "RetryCount": 2,
+  "TimeoutMinutes": 30,
+  "Schedule": "Daily 02:00 UTC",
+  "IdentityMode": "ManagedIdentity",
+  "Approved": true,
+  "ReadOnly": true
+}
