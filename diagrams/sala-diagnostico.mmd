@@ -1,0 +1,8 @@
+flowchart LR
+  O[Operación] --> T[try + Stop]
+  T -->|éxito| R[Resultado]
+  T -->|error| C[catch ErrorRecord]
+  C --> E[Evento JSONL]
+  R --> E
+  E --> S[Resumen correlacionado]
+  T --> F[finally]

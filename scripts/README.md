@@ -12,3 +12,4 @@ ejecutarlas. Los scripts iniciales no modifican el estado del sistema.
 - [scriptcraft](scriptcraft/): ejemplo de script parametrizado, documentado y verificable.
 
 Los módulos educativos reutilizables viven en [modules](../modules/).
+- [diagnostics](diagnostics/): ejecución por elemento con eventos JSON correlacionados.

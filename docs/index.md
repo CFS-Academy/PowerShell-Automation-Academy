@@ -10,6 +10,7 @@
 6. [El centro de operaciones remotas](misiones/06-powershell-remoting/index.md)
 7. [La forja de scripts confiables](misiones/07-scripts-confiables/index.md)
 8. [El arsenal modular](misiones/08-funciones-modulos/index.md)
+9. [La sala de diagnóstico](misiones/09-diagnostico/index.md)
 
 ## Método
 
