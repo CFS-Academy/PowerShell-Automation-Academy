@@ -1,0 +1,11 @@
+flowchart LR
+    A[Contrato y alcance] -->|Puerta 1| B[Diseño por etapas]
+    B --> C[Sección vertical local]
+    C -->|Puerta 2| D[Piloto autorizado]
+    D -->|Puerta 3| E[Operación observable]
+    E --> F[Runbook y recuperación]
+    F -->|Puerta 4| G[Transferencia]
+    G -->|Puerta 5| H[Operación aceptada]
+    D -. fallo .-> R[Detener, registrar y recuperar]
+    E -. degradación .-> R
+    R --> B
