@@ -10,3 +10,5 @@ ejecutarlas. Los scripts iniciales no modifican el estado del sistema.
 - [cim](cim/): validación preventiva de planes de consulta CIM.
 - [remoting](remoting/): validación sin conexión de planes de ejecución remota.
 - [scriptcraft](scriptcraft/): ejemplo de script parametrizado, documentado y verificable.
+
+Los módulos educativos reutilizables viven en [modules](../modules/).

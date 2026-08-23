@@ -9,6 +9,7 @@
 5. [El observatorio CIM](misiones/05-administracion-cim/index.md)
 6. [El centro de operaciones remotas](misiones/06-powershell-remoting/index.md)
 7. [La forja de scripts confiables](misiones/07-scripts-confiables/index.md)
+8. [El arsenal modular](misiones/08-funciones-modulos/index.md)
 
 ## Método
 
