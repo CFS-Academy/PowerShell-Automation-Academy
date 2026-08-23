@@ -8,3 +8,4 @@ ejecutarlas. Los scripts iniciales no modifican el estado del sistema.
 - [providers](providers/): inventario de rutas y proveedores sin modificar almacenes.
 - [reporting](reporting/): modelos canónicos e informes multiformato verificables.
 - [cim](cim/): validación preventiva de planes de consulta CIM.
+- [remoting](remoting/): validación sin conexión de planes de ejecución remota.

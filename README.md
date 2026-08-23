@@ -27,6 +27,9 @@ observable y segura.
 5. [El observatorio CIM](docs/misiones/05-administracion-cim/index.md):
    descubrir el modelo de administración de Windows, consultar inventario con filtros
    eficientes y reutilizar sesiones sin convertir observación en cambio accidental.
+6. [El centro de operaciones remotas](docs/misiones/06-powershell-remoting/index.md):
+   ejecutar administración uno-a-uno y uno-a-muchos con conexiones, sesiones,
+   serialización, identidad y evidencia explícitas.
 
 ## Uso responsable
 

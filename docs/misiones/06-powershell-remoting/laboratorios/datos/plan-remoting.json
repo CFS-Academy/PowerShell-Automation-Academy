@@ -1,0 +1,10 @@
+{
+  "Purpose": "Consultar versión de PowerShell en laboratorio",
+  "Owner": "Equipo de Plataforma",
+  "ComputerName": ["SRV-LAB-01", "SRV-LAB-02"],
+  "Transport": "WSMan",
+  "ConfigurationName": "Microsoft.PowerShell",
+  "ConnectionMode": "Temporary",
+  "ThrottleLimit": 4,
+  "ReadOnly": true
+}
