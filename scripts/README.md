@@ -6,3 +6,4 @@ ejecutarlas. Los scripts iniciales no modifican el estado del sistema.
 - [discovery](discovery/): inventario de comandos y tipos de salida.
 - [pipeline](pipeline/): transformación y exportación verificable de inventarios.
 - [providers](providers/): inventario de rutas y proveedores sin modificar almacenes.
+- [reporting](reporting/): modelos canónicos e informes multiformato verificables.
