@@ -1,0 +1,274 @@
+{
+  "id": 6,
+  "slug": "06-powershell-remoting",
+  "name": "El centro de operaciones remotas",
+  "mission": "Fabrikam administra servidores uno por uno mediante escritorio remoto. Debes diseñar una operación PowerShell Remoting que observe varios equipos desde un punto de control, conserve procedencia y falle de manera visible sin ampliar permisos ni confianza.",
+  "duration": "6–8 horas",
+  "level": "Intermedio",
+  "lesson": [
+    {
+      "title": "Microlección 1: El mapa de Remoting",
+      "body": "**Tiempo estimado:** 4 minutos\n\n## Resultado\n\nIdentificarás las capas que intervienen antes de ejecutar un comando remoto.\n\n## Libreto\n\n**0:00–0:40.** Remoting no significa “abrir PowerShell en otro equipo”. Es una operación\nentre un cliente, un transporte, un servicio del destino y un endpoint autorizado.\n\n**0:40–1:30.** En Windows, WS-Management y WinRM suelen transportar la solicitud. Desde\nPowerShell 6 también existe transporte SSH. El transporte no decide qué comandos puedes usar.\n\n**1:30–2:20.** El endpoint o configuración de sesión define quién puede conectarse y qué\nentorno recibe. Autenticarse no garantiza autorización.\n\n**2:20–3:15.** El bloque se ejecuta en el destino. El resultado viaja de regreso; conserva\nprocedencia como `PSComputerName`.\n\n**3:15–4:00.** Antes de probar, dibuja origen, destino, nombre, puerto, transporte,\nidentidad y endpoint. Ese mapa convierte “Remoting falla” en hipótesis comprobables.\n\n```powershell\nGet-Help about_Remote\nGet-Help about_Remote_Requirements\n```\n\n**Comprobación:** ¿qué diferencia hay entre transporte, identidad y endpoint?\n"
+    },
+    {
+      "title": "Microlección 2: Tres formas de conexión",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Resultado\n\nElegirás interacción, conexión temporal o PSSession persistente según la tarea.\n\n## Libreto\n\n**0:00–0:50.** `Enter-PSSession` crea una experiencia interactiva uno-a-uno. Sirve para\ninvestigar, no para convertir procedimientos repetibles en trabajo manual.\n\n**0:50–1:50.** `Invoke-Command -ComputerName` crea una conexión temporal, ejecuta y cierra.\nEs apropiada para una operación aislada en uno o varios destinos.\n\n**1:50–2:50.** `New-PSSession` crea una conexión persistente. Varias invocaciones pueden\ncompartir variables, funciones y estado dentro de esa sesión.\n\n**2:50–3:50.** Persistente no significa eterna. Conserva las sesiones en una variable,\ninspecciona su estado y retíralas con `Remove-PSSession` en `finally`.\n\n**3:50–5:00.** La mejor opción minimiza estado. Si una sola invocación resuelve la tarea,\nno crees una sesión persistente; si varios pasos dependen entre sí, documenta por qué.\n\n**Comprobación:** clasifica investigación puntual, consulta masiva y secuencia con estado.\n"
+    },
+    {
+      "title": "Microlección 3: Uno-a-muchos con Invoke-Command",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Resultado\n\nDiseñarás una ejecución masiva que conserve procedencia y errores.\n\n## Libreto\n\n**0:00–0:50.** PowerShell puede enviar el mismo bloque a varios equipos. Los resultados\nllegan cuando están disponibles, no necesariamente en el orden de la lista.\n\n**0:50–1:45.** Selecciona destinos autorizados desde datos validados. Evita rangos,\ncomodines o inventarios sin propietario.\n\n**1:45–2:40.** Devuelve objetos pequeños y estructurados. Incluye identidad observada,\nhora UTC y datos necesarios; `PSComputerName` ayuda a atribuir cada resultado.\n\n**2:40–3:40.** Un fallo no debe borrar éxitos ni aparentar cumplimiento. Conserva salida\ny errores por destino, con correlación para la operación.\n\n**3:40–5:00.** Controla concurrencia y lotes según capacidad del cliente, red y destinos.\n“Más paralelo” no equivale a “más administrable”.\n\n```powershell\nInvoke-Command -ComputerName 'SRV-LAB-01','SRV-LAB-02' -ScriptBlock {\n  [pscustomobject]@{ Host=$env:COMPUTERNAME; CapturedAtUtc=[datetime]::UtcNow }\n}\n```\n\n**Comprobación:** ¿por qué no debes confiar en el orden de llegada?\n"
+    },
+    {
+      "title": "Microlección 4: Ámbitos, argumentos y variables",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Resultado\n\nTransferirás valores sin confundir el ámbito local con el remoto.\n\n## Libreto\n\n**0:00–0:50.** Un `ScriptBlock` remoto no lee automáticamente las variables de tu sesión\nlocal. El mismo nombre puede existir con otro valor en el destino.\n\n**0:50–1:50.** `$Using:nombre` captura el valor local y lo envía. Es una copia serializada,\nno una referencia viva que el destino pueda modificar en el cliente.\n\n**1:50–2:50.** Para contratos explícitos usa `param(...)` dentro del bloque y\n`-ArgumentList`. Valida argumentos antes de construir la operación.\n\n**2:50–3:50.** No construyas bloques con texto interpolado ni `Invoke-Expression`. Mantén\ncódigo fijo y datos separados para reducir errores e inyección.\n\n**3:50–5:00.** En una PSSession persistente, las variables creadas remotamente pueden\npermanecer para la siguiente invocación. Ese estado debe ser intencional.\n\n```powershell\n$serviceName = 'WinRM'\nInvoke-Command -ComputerName 'SRV-LAB-01' -ScriptBlock {\n  param($Name)\n  Get-Service -Name $Name\n} -ArgumentList $serviceName\n```\n\n**Comprobación:** ¿qué se copia con `Using:` y dónde vive el resultado?\n"
+    },
+    {
+      "title": "Microlección 5: El viaje de los objetos",
+      "body": "**Tiempo estimado:** 4 minutos\n\n## Resultado\n\nReconocerás un objeto deserializado y diseñarás resultados transportables.\n\n## Libreto\n\n**0:00–0:50.** Los objetos .NET vivos no cruzan la red. PowerShell los serializa a una\nrepresentación y reconstruye una captura en el cliente.\n\n**0:50–1:40.** La captura conserva propiedades útiles, pero normalmente pierde métodos.\nSu tipo suele incluir el prefijo `Deserialized.`.\n\n**1:40–2:30.** Ejecuta métodos y cálculos dependientes del objeto vivo en el destino.\nDevuelve un `[pscustomobject]` pequeño con valores estables y unidades explícitas.\n\n**2:30–3:20.** La profundidad y el formato pueden cambiar la fidelidad. Formatea para\nhumanos al final, en el cliente, no dentro del bloque remoto.\n\n**3:20–4:00.** Inspecciona con `Get-Member` y prueba el contrato. Remoting transmite\nevidencia, no teletransporta objetos vivos.\n\n**Comprobación:** ¿por qué un método disponible en el destino desaparece localmente?\n"
+    },
+    {
+      "title": "Microlección 6: Seguridad y diagnóstico por capas",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Resultado\n\nDiagnosticarás fallos sin aplicar cambios amplios de confianza o seguridad.\n\n## Libreto\n\n**0:00–0:50.** Comprueba primero resolución de nombre y conectividad. Después listener,\nservicio, autenticación, endpoint y autorización, en ese orden.\n\n**0:50–1:45.** `Test-WSMan` prueba WS-Management, pero no demuestra que el usuario pueda\nejecutar comandos en un endpoint concreto.\n\n**1:45–2:40.** No agregues `*` a TrustedHosts para “hacer que funcione”. En dominios,\nKerberos y nombres correctos reducen confianza manual; otros escenarios exigen diseño\nexplícito de certificados o SSH.\n\n**2:40–3:35.** El segundo salto ocurre cuando el destino intenta acceder a otro recurso\ncon tu identidad. No delegues credenciales como arreglo improvisado.\n\n**3:35–4:25.** Los endpoints restringidos permiten mínimo privilegio. Cambiarlos es una\noperación administrativa separada, con control de cambios.\n\n**4:25–5:00.** Registra capa, prueba, resultado y siguiente hipótesis. Nunca desactives\nfirewall, cifrado o validación globalmente para ocultar la causa.\n\n**Comprobación:** ¿por qué una conexión autenticada aún puede recibir acceso denegado?\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1: Elegir la conexión correcta",
+      "body": "## Objetivo\n\nJustificar la forma de Remoting para cuatro tareas sin conectarse.\n\n## Escenarios\n\n1. Investigar interactivamente un único servidor.\n2. Obtener versión de PowerShell de doce servidores una vez.\n3. Importar datos, calcular y consultar una variable en tres pasos dependientes.\n4. Ejecutar cada noche una comprobación no interactiva e idempotente.\n\n## Procedimiento\n\nConstruye una matriz con herramienta, temporal/persistente, cardinalidad, estado,\nlimpieza y riesgo. Elige entre `Enter-PSSession`, `Invoke-Command -ComputerName`,\n`New-PSSession` o un diseño programado posterior.\n\n## Éxito\n\nCada elección minimiza estado y explica por qué se descartaron las alternativas.\n",
+      "path": "docs/misiones/06-powershell-remoting/laboratorios/lab-01-elegir-conexion.md"
+    },
+    {
+      "title": "Laboratorio 2: Diseñar el objeto de regreso",
+      "body": "## Objetivo\n\nComparar un objeto remoto vivo con su captura deserializada en hosts autorizados.\n\n```powershell\n$result = Invoke-Command -ComputerName 'SRV-LAB-01' -ScriptBlock {\n  $os = Get-CimInstance Win32_OperatingSystem\n  [pscustomobject]@{\n    Host = $env:COMPUTERNAME\n    Caption = $os.Caption\n    Version = $os.Version\n    CapturedAtUtc = [datetime]::UtcNow\n  }\n}\n$result | Get-Member\n$result | Select-Object Host,Caption,Version,CapturedAtUtc,PSComputerName\n```\n\n1. Predice qué propiedades agrega Remoting.\n2. Ejecuta sólo en laboratorio configurado.\n3. Explica por qué se proyectó el resultado en el destino.\n4. Conserva el tipo y la procedencia como evidencia.\n\n## Éxito\n\nNo se invocan métodos localmente sobre capturas ni se formatea dentro del bloque remoto.\n",
+      "path": "docs/misiones/06-powershell-remoting/laboratorios/lab-02-objetos-remotos.md"
+    },
+    {
+      "title": "Laboratorio 3: Aprobar la operación",
+      "body": "## Objetivo\n\nValidar alcance y controles antes de abrir conexiones.\n\n```powershell\n./scripts/remoting/Test-RemotingPlan.ps1 -Path `\n  ./docs/misiones/06-powershell-remoting/laboratorios/datos/plan-remoting.json\n```\n\n1. Ejecuta el plan válido y confirma `OpensConnection = False`.\n2. Cambia `ReadOnly` a `false` y documenta el rechazo.\n3. Prueba `ThrottleLimit` mayor que 10 y un destino `*`.\n4. Restaura el plan.\n5. Escribe pseudocódigo que cree sesiones, invoque, registre y cierre en `finally`.\n\n## Éxito\n\nTodas las variantes inseguras fallan con mensajes accionables y ninguna abre conexiones.\n",
+      "path": "docs/misiones/06-powershell-remoting/laboratorios/lab-03-plan-operacion.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "¿Dónde se ejecuta el `ScriptBlock` remoto?",
+      "options": [
+        "DNS",
+        "CSV",
+        "Cliente",
+        "Destino"
+      ],
+      "answer": 3,
+      "why": "El bloque se ejecuta en la sesión del destino."
+    },
+    {
+      "prompt": "¿Qué define el entorno permitido?",
+      "options": [
+        "Alias",
+        "Endpoint",
+        "Tabla",
+        "Pipeline"
+      ],
+      "answer": 1,
+      "why": "La configuración de sesión o endpoint limita entorno y acceso."
+    },
+    {
+      "prompt": "¿Qué comando es interactivo uno-a-uno?",
+      "options": [
+        "Invoke-Command",
+        "Enter-PSSession",
+        "Get-Member",
+        "Export-Csv"
+      ],
+      "answer": 1,
+      "why": "`Enter-PSSession` es interactivo y uno-a-uno."
+    },
+    {
+      "prompt": "¿Qué crea `Invoke-Command -ComputerName` normalmente?",
+      "options": [
+        "Sesión eterna",
+        "CIM class",
+        "Archivo",
+        "Conexión temporal"
+      ],
+      "answer": 3,
+      "why": "La conexión implícita se cierra al terminar."
+    },
+    {
+      "prompt": "¿Cuándo conviene `New-PSSession`?",
+      "options": [
+        "Formato",
+        "Ayuda",
+        "Consulta única",
+        "Pasos que comparten estado"
+      ],
+      "answer": 3,
+      "why": "Una PSSession conserva estado entre invocaciones."
+    },
+    {
+      "prompt": "¿Cómo cerrar una sesión persistente?",
+      "options": [
+        "Exit",
+        "Clear-Host",
+        "Remove-PSSession",
+        "Stop-Service"
+      ],
+      "answer": 2,
+      "why": "`Remove-PSSession` libera la sesión."
+    },
+    {
+      "prompt": "¿Qué identifica el origen del resultado?",
+      "options": [
+        "PSComputerName",
+        "Width",
+        "Verb",
+        "Culture"
+      ],
+      "answer": 0,
+      "why": "`PSComputerName` atribuye el objeto."
+    },
+    {
+      "prompt": "¿Puede asumirse el orden de llegada?",
+      "options": [
+        "No",
+        "Sólo con CSV",
+        "Sólo local",
+        "Sí"
+      ],
+      "answer": 0,
+      "why": "Los resultados llegan según terminan."
+    },
+    {
+      "prompt": "¿Qué transfiere una variable local?",
+      "options": [
+        "Env:",
+        "Alias",
+        "Global",
+        "Using:"
+      ],
+      "answer": 3,
+      "why": "`Using:` captura el valor local."
+    },
+    {
+      "prompt": "¿Qué alternativa crea contrato explícito?",
+      "options": [
+        "Format-Table",
+        "param y ArgumentList",
+        "Invoke-Expression",
+        "interpolación"
+      ],
+      "answer": 1,
+      "why": "Parámetros separan código fijo de datos."
+    },
+    {
+      "prompt": "¿Qué cruza la red?",
+      "options": [
+        "Objeto vivo",
+        "Representación serializada",
+        "Método vivo",
+        "proceso"
+      ],
+      "answer": 1,
+      "why": "PowerShell serializa para transportar."
+    },
+    {
+      "prompt": "¿Qué pierde normalmente un objeto deserializado?",
+      "options": [
+        "Métodos",
+        "Procedencia",
+        "valores",
+        "Propiedades"
+      ],
+      "answer": 0,
+      "why": "La captura conserva propiedades, normalmente no métodos."
+    },
+    {
+      "prompt": "¿Dónde realizar cálculos que requieren métodos vivos?",
+      "options": [
+        "CSV",
+        "DNS",
+        "Destino",
+        "Cliente después"
+      ],
+      "answer": 2,
+      "why": "El objeto aún está vivo en el destino."
+    },
+    {
+      "prompt": "¿Qué demuestra `Test-WSMan`?",
+      "options": [
+        "endpoint mínimo",
+        "Autorización total",
+        "Respuesta WSMan",
+        "éxito del script"
+      ],
+      "answer": 2,
+      "why": "Confirma respuesta WS-Management, no autorización completa."
+    },
+    {
+      "prompt": "¿Autenticarse garantiza autorización?",
+      "options": [
+        "Sí",
+        "No",
+        "Sólo SSH",
+        "Sólo dominio"
+      ],
+      "answer": 1,
+      "why": "El endpoint todavía debe autorizar la identidad."
+    },
+    {
+      "prompt": "¿Qué práctica es insegura?",
+      "options": [
+        "TrustedHosts *",
+        "lote pequeño",
+        "errores por host",
+        "Nombres DNS"
+      ],
+      "answer": 0,
+      "why": "El comodín amplía confianza de forma peligrosa."
+    },
+    {
+      "prompt": "¿Qué es el segundo salto?",
+      "options": [
+        "reintento",
+        "serialización",
+        "Segundo pipeline",
+        "Destino accede a otro recurso con identidad"
+      ],
+      "answer": 3,
+      "why": "Es el acceso desde el primer destino a un segundo recurso."
+    },
+    {
+      "prompt": "¿Cómo manejar 180 destinos?",
+      "options": [
+        "ocultar errores",
+        "Todos sin límite",
+        "Lotes y concurrencia medida",
+        "RDP"
+      ],
+      "answer": 2,
+      "why": "Los límites protegen cliente, red y destinos."
+    },
+    {
+      "prompt": "¿Qué debe conservarse si un host falla?",
+      "options": [
+        "Nada",
+        "Estado y error correlacionado",
+        "sólo color",
+        "contraseña"
+      ],
+      "answer": 1,
+      "why": "El fallo también es evidencia operacional."
+    },
+    {
+      "prompt": "¿Cuál es el primer paso de diagnóstico?",
+      "options": [
+        "Clasificar capas y probar desde nombre/red",
+        "TrustedHosts *",
+        "elevar todo Consulta [respuestas](respuestas.md) al terminar",
+        "Desactivar firewall"
+      ],
+      "answer": 0,
+      "why": "El diagnóstico empieza por hipótesis pequeñas y verificables."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/06-powershell-remoting"
+}

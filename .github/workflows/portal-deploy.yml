@@ -1,0 +1,35 @@
+name: PowerShell Portal - despliegue autorizado
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Escribe PUBLICAR para autorizar la publicación'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'PUBLICAR'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: portal/package-lock.json
+      - run: npm ci
+        working-directory: portal
+      - run: npm test
+        working-directory: portal
+      - run: npm run build
+        working-directory: portal
+      - uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_POWERSHELL_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: portal/dist
+          output_location: ""
+          api_location: ""
+          skip_app_build: true

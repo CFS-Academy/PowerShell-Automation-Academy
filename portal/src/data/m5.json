@@ -1,0 +1,274 @@
+{
+  "id": 5,
+  "slug": "05-administracion-cim",
+  "name": "El observatorio CIM",
+  "mission": "Contoso no tiene un inventario confiable de sus servidores Windows. Tu equipo debe construir consultas repetibles que obtengan evidencia de sistema operativo, BIOS, memoria y discos sin transferir datos innecesarios ni modificar los equipos.",
+  "duration": "5–7 horas",
+  "level": "Intermedio",
+  "lesson": [
+    {
+      "title": "Microlección 1: Del legado WMI al modelo CIM",
+      "body": "**Tiempo estimado:** 4 minutos\n\n## Resultado\n\nExplicarás por qué CIM es el vocabulario del modelo y WMI su implementación en Windows.\n\n## Libreto\n\n**0:00–0:40 — La necesidad.** Una consola puede listar procesos, pero administrar una empresa exige una representación común de equipos, discos, servicios y aplicaciones.\n\n**0:40–1:40 — Las capas.** DMTF define CIM como modelo estándar. Microsoft implementa ese modelo mediante WMI. Los proveedores publican datos y PowerShell los consume con cmdlets CIM.\n\n**1:40–2:40 — El cambio.** Los cmdlets WMI heredados dependen de DCOM y no existen en PowerShell moderno. Desde PowerShell 3.0, los cmdlets CIM ofrecen una interfaz coherente y pueden usar WS-Management para destinos remotos.\n\n**2:40–3:30 — Decisión profesional.** Un guion nuevo comienza con `Get-CimClass` y `Get-CimInstance`. Un guion antiguo con `Get-WmiObject` se migra después de comprobar clases, filtros, credenciales y comportamiento remoto.\n\n**3:30–4:00 — Cierre.** CIM no es un comando: es el mapa. WMI aporta los datos de Windows y PowerShell convierte el mapa en administración observable.\n\n```powershell\nGet-Command -Module CimCmdlets\nGet-Help Get-CimInstance -Online\n```\n\n**Comprobación:** ¿qué es estándar, qué es implementación y qué es interfaz?\n"
+    },
+    {
+      "title": "Microlección 2: El mapa del observatorio",
+      "body": "**Tiempo estimado:** 4 minutos\n\n## Resultado\n\nDistinguirás espacio de nombres, proveedor, clase, propiedad, método e instancia.\n\n## Libreto\n\n**0:00–0:45.** Un espacio de nombres es un catálogo lógico. `root/cimv2` es el catálogo predeterminado más habitual, no una carpeta del disco.\n\n**0:45–1:35.** El proveedor obtiene información del componente. La clase describe el contrato: propiedades disponibles, claves y métodos.\n\n**1:35–2:30.** `Win32_OperatingSystem` es una clase. El sistema operativo instalado es una instancia. PowerShell devuelve un objeto CIM que representa esa captura.\n\n**2:30–3:20.** Propiedades como `Caption` observan estado. Métodos pueden ejecutar una operación. Descubrir un método no autoriza invocarlo.\n\n**3:20–4:00.** Registra espacio, clase, propósito, propiedades y cardinalidad esperada antes de consultar.\n\n```powershell\nGet-CimClass Win32_OperatingSystem |\n  Select-Object CimClassName,CimClassProperties,CimClassMethods\n```\n\n**Comprobación:** ¿por qué una clase no equivale al equipo real observado?\n"
+    },
+    {
+      "title": "Microlección 3: Descubrir antes de consultar",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Resultado\n\nUsarás `Get-CimClass` para encontrar contratos administrables sin memorizar catálogos.\n\n## Libreto\n\n**0:00–0:45.** Empieza por una pregunta administrativa: “¿qué evidencia demuestra la versión del sistema operativo?”.\n\n**0:45–1:45.** Busca por nombre con comodines y reduce por propiedad o método. Examina `CimClassProperties` y `CimClassMethods`.\n\n**1:45–2:45.** Confirma el espacio de nombres. Dos clases iguales en catálogos distintos no deben asumirse intercambiables.\n\n**2:45–3:45.** Identifica claves, tipos y cardinalidad. Un sistema operativo suele devolver una instancia; una clase de disco puede devolver varias.\n\n**3:45–5:00.** Conserva una ficha de descubrimiento para evitar propiedades inexistentes y hacer revisable el diseño.\n\n```powershell\nGet-CimClass -ClassName '*OperatingSystem*'\nGet-CimClass -ClassName Win32_OperatingSystem -PropertyName Caption\n```\n\n**Comprobación:** ¿qué cuatro datos registrarías antes de `Get-CimInstance`?\n"
+    },
+    {
+      "title": "Microlección 4: Consultar con intención",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Resultado\n\nReducirás datos en el origen con `-Property` y `-Filter`.\n\n## Libreto\n\n**0:00–0:50.** `Get-CimInstance` obtiene instancias. Sin alcance puede traer más objetos y propiedades de los necesarios.\n\n**0:50–1:50.** `-Property` expresa el contrato de salida. `-Filter` usa sintaxis WQL y pide al proveedor descartar instancias antes de enviarlas.\n\n**1:50–2:50.** `Where-Object` filtra después de recibir datos. Es útil para lógica no soportada en origen, pero no reemplaza un filtro servidor a escala.\n\n**2:50–3:50.** Comienza local, valida cardinalidad y tipos, y después escala. Evita `SELECT *` en consultas operativas persistentes.\n\n**3:50–5:00.** Conserva equipo, hora, clase, filtro y error. Un CSV sin procedencia no es evidencia administrable.\n\n```powershell\nGet-CimInstance Win32_LogicalDisk -Property DeviceID,DriveType,Size,FreeSpace -Filter 'DriveType = 3'\n```\n\n**Comprobación:** ¿dónde se filtra con `-Filter` y dónde con `Where-Object`?\n"
+    },
+    {
+      "title": "Microlección 5: Sesiones para administrar a escala",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Resultado\n\nCrearás, reutilizarás y retirarás sesiones CIM con alcance explícito.\n\n## Libreto\n\n**0:00–0:45.** `-ComputerName` sirve para una consulta puntual. Una `CimSession` conserva configuración para varias operaciones y conecta cuando se necesita.\n\n**0:45–1:45.** Crea sesiones sólo para destinos autorizados. DNS, autenticación, WinRM y firewall requieren diagnósticos distintos.\n\n**1:45–2:45.** Reutiliza la sesión para clases distintas. El objeto se procesa localmente; no equivale a ejecutar dentro de una `PSSession`.\n\n**2:45–3:45.** No embebas credenciales. Usa el contexto aprobado, secretos gestionados y mínimos privilegios.\n\n**3:45–5:00.** Usa `try/finally` y `Remove-CimSession`. Cerrar recursos es parte de una operación limpia.\n\n```powershell\n$s = New-CimSession -ComputerName 'SRV-LAB-01'\ntry { Get-CimInstance Win32_OperatingSystem -CimSession $s }\nfinally { $s | Remove-CimSession }\n```\n\n**Comprobación:** ¿en qué difieren `CimSession` y `PSSession`?\n"
+    },
+    {
+      "title": "Microlección 6: Métodos, riesgo y evidencia",
+      "body": "**Tiempo estimado:** 4 minutos\n\n## Resultado\n\nSepararás descubrimiento y lectura de las operaciones que cambian estado.\n\n## Libreto\n\n**0:00–0:50.** Una propiedad describe; un método actúa. `Invoke-CimMethod` puede iniciar procesos, detener servicios o reiniciar equipos según la clase.\n\n**0:50–1:40.** `Get-CimClass` descubre métodos, pero su disponibilidad no garantiza que sean seguros, idempotentes ni autorizados.\n\n**1:40–2:30.** Documenta impacto, argumentos, permisos, ventana, destinos, reversión y éxito. Comprueba si existe `-WhatIf`; no lo supongas.\n\n**2:30–3:20.** Separa inventario de cambio. Registra el código de retorno y vuelve a consultar el estado.\n\n**3:20–4:00.** Esta misión termina en modo lectura: debes demostrar qué observaste sin causar cambios accidentales.\n\n```powershell\n(Get-CimClass Win32_Process).CimClassMethods.Keys\nGet-Help Invoke-CimMethod -Full\n```\n\n**Comprobación:** ¿qué controles exigirías antes de autorizar un método CIM?\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1: Cartografiar una clase",
+      "body": "## Objetivo\n\nDescubrir el contrato de `Win32_OperatingSystem` sin obtener aún sus instancias.\n\n## Procedimiento\n\n1. Confirma Windows y la presencia del módulo: `Get-Module CimCmdlets -ListAvailable`.\n2. Busca clases con `Get-CimClass -ClassName '*OperatingSystem*'`.\n3. Obtén `Win32_OperatingSystem` y examina `CimClassProperties`.\n4. Registra `Caption`, `Version`, `LastBootUpTime` y las propiedades marcadas como clave.\n5. Examina los nombres de métodos, pero no invoques ninguno.\n\n## Evidencia\n\nEntrega una tabla con pregunta, espacio, clase, propiedad, tipo y cardinalidad esperada.\n\n## Criterio de éxito\n\nLa ficha diferencia metadatos de clase e instancias y no causa cambios.\n",
+      "path": "docs/misiones/05-administracion-cim/laboratorios/lab-01-descubrir-modelo.md"
+    },
+    {
+      "title": "Laboratorio 2: Consulta eficiente y trazable",
+      "body": "## Objetivo\n\nConsultar discos locales fijos con propiedades explícitas y conservar procedencia.\n\n## Procedimiento\n\n```powershell\n$capturedAt = [datetime]::UtcNow\nGet-CimInstance -ClassName Win32_LogicalDisk `\n  -Property DeviceID,DriveType,Size,FreeSpace `\n  -Filter 'DriveType = 3' |\n  Select-Object @{n='ComputerName';e={$env:COMPUTERNAME}},\n    @{n='CapturedAtUtc';e={$capturedAt}},DeviceID,Size,FreeSpace\n```\n\n1. Predice la cardinalidad antes de ejecutar.\n2. Ejecuta sólo en Windows de laboratorio.\n3. Compara con una consulta sin `-Filter` seguida por `Where-Object DriveType -eq 3`.\n4. Explica cuál reduce datos antes de cruzar el límite del proveedor.\n\n## Evidencia y éxito\n\nIncluye comandos, conteos, procedencia y explicación. No uses `Format-Table` antes de\nexportar o medir los objetos.\n",
+      "path": "docs/misiones/05-administracion-cim/laboratorios/lab-02-consulta-eficiente.md"
+    },
+    {
+      "title": "Laboratorio 3: Aprobar un plan antes de escalar",
+      "body": "## Objetivo\n\nValidar un contrato multiequipo sin abrir conexiones.\n\n## Procedimiento\n\n```powershell\n./scripts/cim/Test-CimQueryPlan.ps1 `\n  -Path ./docs/misiones/05-administracion-cim/laboratorios/datos/plan-cim.json\n```\n\n1. Revisa el JSON y predice el resultado.\n2. Ejecuta el validador; confirma que no importa `CimCmdlets` ni conecta destinos.\n3. Elimina `Properties` o cambia `ReadOnly` a `false`; documenta el rechazo.\n4. Restaura el archivo y añade un destino de laboratorio ficticio.\n5. Diseña pseudocódigo con `New-CimSession`, `try/finally` y errores por destino.\n\n## Criterio de éxito\n\nEl plan válido produce un objeto con `IsValid = True`; cada mutación insegura falla con\nun mensaje accionable. No se establece ninguna conexión.\n",
+      "path": "docs/misiones/05-administracion-cim/laboratorios/lab-03-plan-sesiones.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "¿Qué describe mejor CIM?",
+      "options": [
+        "Modelo estándar",
+        "Proveedor",
+        "Consola",
+        "Protocolo exclusivo"
+      ],
+      "answer": 0,
+      "why": "CIM es el modelo común."
+    },
+    {
+      "prompt": "¿Qué representa WMI?",
+      "options": [
+        "Formato",
+        "Sesión",
+        "Implementación Microsoft de WBEM/CIM",
+        "Alias de WinRM"
+      ],
+      "answer": 2,
+      "why": "WMI es la implementación Microsoft basada en CIM."
+    },
+    {
+      "prompt": "¿Qué descubre definiciones de clases?",
+      "options": [
+        "New-CimSession",
+        "Get-Member",
+        "Get-CimClass",
+        "Get-CimInstance"
+      ],
+      "answer": 2,
+      "why": "`Get-CimClass` recupera metadatos."
+    },
+    {
+      "prompt": "¿Qué obtiene `Get-CimInstance`?",
+      "options": [
+        "Ayuda",
+        "Módulos",
+        "Instancias",
+        "Sólo métodos"
+      ],
+      "answer": 2,
+      "why": "Devuelve capturas de instancias."
+    },
+    {
+      "prompt": "¿Qué organiza clases lógicamente?",
+      "options": [
+        "Espacio de nombres",
+        "PSDrive",
+        "Formato",
+        "Pipeline"
+      ],
+      "answer": 0,
+      "why": "Los espacios de nombres agrupan clases."
+    },
+    {
+      "prompt": "Necesitas sólo tres propiedades. ¿Qué usas?",
+      "options": [
+        "Select-String",
+        "SELECT *",
+        "Format-List *",
+        "`-Property`"
+      ],
+      "answer": 3,
+      "why": "`-Property` declara el conjunto necesario."
+    },
+    {
+      "prompt": "¿Qué reduce instancias en origen?",
+      "options": [
+        "Sort-Object",
+        "`-Filter`",
+        "Where-Object",
+        "Format-Table"
+      ],
+      "answer": 1,
+      "why": "`-Filter` aplica el predicado en origen."
+    },
+    {
+      "prompt": "¿Cuándo usar `Where-Object`?",
+      "options": [
+        "Siempre",
+        "Para lógica no disponible en origen",
+        "Antes de recibir datos",
+        "Para abrir sesión"
+      ],
+      "answer": 1,
+      "why": "Sirve para lógica no soportada por el origen."
+    },
+    {
+      "prompt": "¿Por qué predecir cardinalidad?",
+      "options": [
+        "Detectar resultados inesperados",
+        "Crear credenciales",
+        "Cambiar proveedor",
+        "Elegir color"
+      ],
+      "answer": 0,
+      "why": "Detecta resultados incompletos o inesperados."
+    },
+    {
+      "prompt": "¿Qué aporta una `CimSession`?",
+      "options": [
+        "Evita autenticación",
+        "Instala WMI",
+        "Ejecuta todo remotamente",
+        "Reutiliza configuración"
+      ],
+      "answer": 3,
+      "why": "Reutiliza configuración lógica."
+    },
+    {
+      "prompt": "¿Qué la distingue de `PSSession`?",
+      "options": [
+        "CIM exige PowerShell remoto",
+        "Nada",
+        "CIM coordina localmente la consulta remota",
+        "PSSession no conecta"
+      ],
+      "answer": 2,
+      "why": "CIM coordina localmente contra el proveedor remoto."
+    },
+    {
+      "prompt": "¿Dónde cerrar sesiones aun si hay error?",
+      "options": [
+        "catch solamente",
+        "finally",
+        "perfil",
+        "formato"
+      ],
+      "answer": 1,
+      "why": "`finally` se ejecuta con éxito o excepción."
+    },
+    {
+      "prompt": "¿Qué protege secretos?",
+      "options": [
+        "Identidad/almacén aprobado",
+        "CSV público",
+        "comentario",
+        "Contraseña literal"
+      ],
+      "answer": 0,
+      "why": "Evita secretos recuperables en código."
+    },
+    {
+      "prompt": "Un destino no responde. ¿Mejor evidencia?",
+      "options": [
+        "Estado y error por destino",
+        "detener sin registro",
+        "Omitirlo",
+        "Fila vacía"
+      ],
+      "answer": 0,
+      "why": "Distingue ausencia de dato de fallo."
+    },
+    {
+      "prompt": "Descubrir un método implica:",
+      "options": [
+        "Tiene WhatIf",
+        "Está autorizado",
+        "Es seguro",
+        "Sólo que la clase lo expone"
+      ],
+      "answer": 3,
+      "why": "Disponibilidad no equivale a autorización."
+    },
+    {
+      "prompt": "Antes de `Invoke-CimMethod`:",
+      "options": [
+        "Ocultar salida",
+        "Evaluar impacto, autorización y reversión",
+        "SELECT *",
+        "muchas sesiones"
+      ],
+      "answer": 1,
+      "why": "Todo cambio necesita controles."
+    },
+    {
+      "prompt": "Sobre `-WhatIf`:",
+      "options": [
+        "Debe verificarse en ayuda",
+        "Sustituye autorización",
+        "Cambia estado",
+        "Siempre existe"
+      ],
+      "answer": 0,
+      "why": "El soporte se confirma en la ayuda."
+    },
+    {
+      "prompt": "¿Qué vuelve trazable un inventario?",
+      "options": [
+        "Ancho",
+        "alias",
+        "Color",
+        "Equipo y fecha UTC"
+      ],
+      "answer": 3,
+      "why": "Procedencia y tiempo hacen auditable la captura."
+    },
+    {
+      "prompt": "¿Dónde están disponibles los `CimCmdlets` documentados?",
+      "options": [
+        "Todos sin módulo",
+        "Sólo Windows",
+        "Sólo Linux",
+        "Navegador"
+      ],
+      "answer": 1,
+      "why": "El módulo está documentado sólo para Windows."
+    },
+    {
+      "prompt": "Primera etapa de migrar WMI:",
+      "options": [
+        "Reemplazo masivo",
+        "Descubrir y validar contratos",
+        "Abrir firewall",
+        "invocar métodos Consulta [respuestas y razonamiento](respuestas.md) después del intento"
+      ],
+      "answer": 1,
+      "why": "Primero se valida contrato y comportamiento."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/05-administracion-cim"
+}

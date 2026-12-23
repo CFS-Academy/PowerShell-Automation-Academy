@@ -1,0 +1,274 @@
+{
+  "id": 10,
+  "slug": "10-ejecucion-segura",
+  "name": "La bóveda de ejecución segura",
+  "mission": "Una automatización usa una cuenta privilegiada y contraseña en texto. Tu misión es rediseñar identidad, confianza, autorización y evidencia antes de permitir cambios.",
+  "duration": "6–8 horas",
+  "level": "Intermedio",
+  "lesson": [
+    {
+      "title": "Microlección 1: Identidad y secreto",
+      "body": "**Tiempo estimado:** 4 minutos\n\nIdentidad dice quién; autenticación lo demuestra; autorización limita acciones; el\nsecreto es material sensible. Diseña primero identidades administradas o integradas y\nevita compartir cuentas. **Libreto:** 0:00 capas; 1:00 secreto; 2:00 mínimo privilegio;\n3:00 trazabilidad. **Comprobación:** ¿por qué poseer una contraseña no autoriza todo?\n"
+    },
+    {
+      "title": "Microlección 2: Credenciales sin incrustar",
+      "body": "**Tiempo estimado:** 5 minutos\n\n`Get-Credential` crea `PSCredential` para uso interactivo, no para guardarlo en código.\n`SecureString` reduce exposición accidental, pero puede convertirse a texto y no es una\nbóveda. Prefiere autenticación sin contraseña o SecretManagement con vault aprobado.\n**Libreto:** 0:00 PSCredential; 1:20 límites; 2:40 vault; 4:00 rotación.\n"
+    },
+    {
+      "title": "Microlección 3: La política no es frontera",
+      "body": "**Tiempo estimado:** 4 minutos\n\nLa política de ejecución ayuda a prevenir accidentes y se aplica en Windows, pero no\nrestringe las acciones de un usuario decidido. Revisa precedencia con\n`Get-ExecutionPolicy -List`; no uses Bypass como arreglo permanente. Combínala con\ncontrol de aplicaciones, identidad, firma y monitoreo.\n"
+    },
+    {
+      "title": "Microlección 4: Firma y procedencia",
+      "body": "**Tiempo estimado:** 5 minutos\n\nAuthenticode vincula contenido, certificado y editor; no demuestra que el código sea\nbenigno. Verifica cadena, vigencia, sello de tiempo y proceso de revisión. Un cambio\ninvalida la firma. `Unblock-File` quita marca de zona, no valida intención.\n**Comprobación:** ¿qué garantiza una firma y qué no?\n"
+    },
+    {
+      "title": "Microlección 5: Mínimo privilegio y JEA",
+      "body": "**Tiempo estimado:** 5 minutos\n\nJEA crea endpoints donde una identidad sólo ve comandos necesarios y puede usar una\nidentidad virtual controlada. Diseña roles por tarea, parámetros permitidos y\ntranscripción/registro. Configurar JEA requiere gobierno y pruebas; no se hace en este\nlaboratorio. **Comprobación:** ¿por qué un endpoint restringido supera una cuenta admin?\n"
+    },
+    {
+      "title": "Microlección 6: Cambio controlado",
+      "body": "**Tiempo estimado:** 5 minutos\n\n`SupportsShouldProcess` aporta `-WhatIf` y `-Confirm`, pero no reemplaza autorización.\nUn plan declara propietario, ticket, ventana, destinos, reversión y validación posterior.\nEjecuta sólo tras aprobación y conserva quién, qué, cuándo y resultado. **Comprobación:**\n¿qué controles existen antes, durante y después?\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1: Modelo de amenazas",
+      "body": "Clasifica activo, actor, secreto, identidad, permiso y evidencia para una tarea remota.\nIdentifica exposición en código, argumentos, historial, proceso, logs y repositorio.\nPropón autenticación sin contraseña y mínimo privilegio.\n",
+      "path": "docs/misiones/10-ejecucion-segura/laboratorios/lab-01-modelo-amenazas.md"
+    },
+    {
+      "title": "Laboratorio 2: Evaluar confianza",
+      "body": "En Windows de laboratorio consulta `Get-ExecutionPolicy -List` y\n`Get-AuthenticodeSignature` sobre un archivo de prueba. Distingue política efectiva,\nestado de firma y decisión de aprobación. No cambies políticas ni desbloquees archivos.\n",
+      "path": "docs/misiones/10-ejecucion-segura/laboratorios/lab-02-confianza.md"
+    },
+    {
+      "title": "Laboratorio 3: Validar antes del cambio",
+      "body": "Ejecuta `Test-SecureChangePlan.ps1` con el JSON incluido. Prueba después contraseña\nembebida, ticket vacío, once destinos y `Approved=false`. Todas deben rechazarse sin\ncontactar sistemas.\n",
+      "path": "docs/misiones/10-ejecucion-segura/laboratorios/lab-03-validar-plan.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "¿Quién eres?",
+      "options": [
+        "Política",
+        "Firma",
+        "Identidad",
+        "Secreto"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué puedes hacer?",
+      "options": [
+        "Transcript",
+        "Autorización",
+        "Password",
+        "Hash"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Mejor opción:",
+      "options": [
+        "Identidad sin contraseña",
+        "Texto",
+        "XML",
+        "argumento"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "PSCredential guarda password como:",
+      "options": [
+        "CSV",
+        "texto",
+        "certificado",
+        "SecureString"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "SecureString es bóveda:",
+      "options": [
+        "Siempre",
+        "JEA",
+        "No",
+        "Sí"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "ExecutionPolicy es frontera:",
+      "options": [
+        "Firma",
+        "No",
+        "Sí",
+        "Linux"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Ver precedencia:",
+      "options": [
+        "Get-ExecutionPolicy -List",
+        "Set Bypass",
+        "Host",
+        "Help"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Firma demuestra benignidad:",
+      "options": [
+        "Sí",
+        "Siempre",
+        "Nunca cambia",
+        "No"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Cambio de archivo:",
+      "options": [
+        "Nada",
+        "JEA",
+        "Invalida firma",
+        "Mejora firma"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Unblock valida intención:",
+      "options": [
+        "Vault",
+        "No",
+        "Sí",
+        "Firma"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Mínimo privilegio:",
+      "options": [
+        "Sólo lo necesario",
+        "Admin",
+        "Compartida",
+        "*"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "JEA restringe:",
+      "options": [
+        "CSV",
+        "Firma",
+        "TLS",
+        "Endpoint"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "WhatIf reemplaza aprobación:",
+      "options": [
+        "Siempre",
+        "Firma",
+        "No",
+        "Sí"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Plan necesita:",
+      "options": [
+        "*",
+        "Ticket",
+        "Password",
+        "Bypass"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Secreto en logs:",
+      "options": [
+        "Prohibido",
+        "Útil",
+        "Obligatorio",
+        "JEA"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Vault aporta:",
+      "options": [
+        "autorización total",
+        "firma",
+        "Bypass",
+        "Custodia/recuperación"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Cuenta compartida pierde:",
+      "options": [
+        "JSON",
+        "tipo",
+        "Trazabilidad",
+        "sintaxis"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Después del cambio:",
+      "options": [
+        "ampliar permiso",
+        "Validar estado",
+        "salir",
+        "borrar log"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Reversión se define:",
+      "options": [
+        "Antes",
+        "después del fallo",
+        "nunca",
+        "en password"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Mejor defensa:",
+      "options": [
+        "ExecutionPolicy sola",
+        "SecureString solo",
+        "firma sola",
+        "Capas"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/10-ejecucion-segura"
+}

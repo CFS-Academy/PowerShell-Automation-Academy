@@ -1,0 +1,274 @@
+{
+  "id": 11,
+  "slug": "11-operaciones-programadas",
+  "name": "La torre de operaciones programadas",
+  "mission": "Una consulta manual debe ejecutarse cada noche sobre 300 equipos. Tu misión es diseñar lotes medidos, trabajo desacoplado y una programación gobernada que pueda reanudarse, auditarse y detenerse sin crear tormentas de concurrencia.",
+  "duration": "6–8 horas",
+  "level": "Intermedio",
+  "lesson": [
+    {
+      "title": "Microlección 1: De repetición a operación masiva",
+      "body": "**Tiempo estimado:** 4 minutos\n\nUna lista grande no justifica paralelismo automático. Define unidad de trabajo, coste,\ndependencias, límite, timeout y éxito por elemento. Empieza secuencial como línea base.\n**Libreto:** 0:00 escala; 1:00 contrato; 2:00 línea base; 3:00 decisión.\n"
+    },
+    {
+      "title": "Microlección 2: Ciclo de vida de jobs",
+      "body": "**Tiempo estimado:** 5 minutos\n\n`Start-Job` ejecuta en otra sesión. Inspecciona estado, espera, recibe salida con\n`Receive-Job` y elimina el objeto. Recibir sin `-Keep` consume datos disponibles. Un job\nno persiste mágicamente si muere el proceso padre. **Comprobación:** ¿qué se pierde si\neliminas antes de recibir?\n"
+    },
+    {
+      "title": "Microlección 3: Paralelismo con límites",
+      "body": "**Tiempo estimado:** 5 minutos\n\n`ForEach-Object -Parallel` usa runspaces en PowerShell 7 y `ThrottleLimit` controla esa\ninstancia. Diez jobs con límite cinco pueden producir cincuenta trabajos. Mide primero;\npara tareas pequeñas la coordinación cuesta más que el trabajo. Protege APIs y destinos.\n"
+    },
+    {
+      "title": "Microlección 4: Lotes, reintentos e idempotencia",
+      "body": "**Tiempo estimado:** 5 minutos\n\nDivide inventario determinista, asigna correlación y registra intento. Reintenta sólo\nfallos transitorios con límite y espera; permisos o entrada inválida no mejoran repitiendo.\nLa idempotencia evita duplicar efectos después de un timeout incierto.\n"
+    },
+    {
+      "title": "Microlección 5: Tareas programadas",
+      "body": "**Tiempo estimado:** 5 minutos\n\nUna tarea define acción, trigger, principal, condiciones y configuración. Usa ruta\nabsoluta, identidad no interactiva mínima, directorio y argumentos explícitos. Registrar\nuna tarea cambia estado y requiere aprobación; los laboratorios sólo validan definición.\n"
+    },
+    {
+      "title": "Microlección 6: Observabilidad y recuperación",
+      "body": "**Tiempo estimado:** 4 minutos\n\nRegistra inicio, fin, lote, elemento, intento, duración, estado y error sanitizado.\nDefine timeout, cancelación, retención, alerta y runbook. Una ejecución sin resultado\nregistrado es desconocida, no exitosa. **Comprobación:** ¿qué permite reanudar sin repetir?\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1: Ciclo completo de un job",
+      "body": "```powershell\n$job = Start-Job { Get-Date; [Environment]::MachineName }\n$job | Wait-Job\n$result = $job | Receive-Job\n$job | Remove-Job\n```\n\nRegistra estados, inspecciona objetos deserializados y confirma que el job se elimina\ndespués de recibir. Compara `Receive-Job` con y sin `-Keep`.\n",
+      "path": "docs/misiones/11-operaciones-programadas/laboratorios/lab-01-ciclo-job.md"
+    },
+    {
+      "title": "Laboratorio 2: Diseñar lotes y reintentos",
+      "body": "Distribuye 23 destinos ficticios en lotes de cinco. Calcula máximo simultáneo, duración\ny presión sobre el servicio. Clasifica DNS temporal, acceso denegado, timeout y entrada\ninválida. Sólo los fallos transitorios reciben reintento limitado.\n\nIncluye checkpoint por lote y evita repetir elementos ya confirmados.\n",
+      "path": "docs/misiones/11-operaciones-programadas/laboratorios/lab-02-lotes.md"
+    },
+    {
+      "title": "Laboratorio 3: Validar una programación",
+      "body": "```powershell\n./scripts/operations/Test-ScheduledOperationPlan.ps1 -Path ./docs/misiones/11-operaciones-programadas/laboratorios/datos/plan-operacion.json\n```\n\nPrueba `BatchCount=20`, `ThrottleLimit=20`, `RetryCount=9`, destino `*` y\n`Approved=false`. Ninguna variante debe registrar tareas ni abrir conexiones.\n",
+      "path": "docs/misiones/11-operaciones-programadas/laboratorios/lab-03-plan-programado.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Job corre en:",
+      "options": [
+        "BIOS",
+        "Otra sesión",
+        "Mismo alcance",
+        "CSV"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Obtener salida:",
+      "options": [
+        "Receive-Job",
+        "Get-Date",
+        "Import",
+        "Format"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Esperar fin:",
+      "options": [
+        "Remove",
+        "Clear",
+        "Stop-Service",
+        "Wait-Job"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Limpiar al final:",
+      "options": [
+        "Host",
+        "Alias",
+        "Remove-Job",
+        "Receive"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Receive sin Keep:",
+      "options": [
+        "Programa",
+        "Consume datos",
+        "Duplica",
+        "Firma"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Parallel está en:",
+      "options": [
+        "PowerShell 7",
+        "2",
+        "CMD",
+        "BIOS"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Throttle limita:",
+      "options": [
+        "Todo global",
+        "DNS",
+        "CSV",
+        "Instancia paralela"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Diez jobs por cinco pueden ser:",
+      "options": [
+        "10",
+        "1",
+        "50",
+        "5"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Antes de paralelizar:",
+      "options": [
+        "Firma",
+        "Línea base",
+        "Credencial",
+        "Bypass"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Reintentar acceso denegado:",
+      "options": [
+        "No",
+        "Siempre",
+        "Cinco",
+        "infinito"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Timeout incierto exige:",
+      "options": [
+        "Format",
+        "Host",
+        "alias",
+        "Idempotencia"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Reanudar requiere:",
+      "options": [
+        "RDP",
+        "global",
+        "Checkpoint",
+        "password"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Tarea define:",
+      "options": [
+        "módulo",
+        "Acción y trigger",
+        "CSV",
+        "tipo"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Ruta de tarea:",
+      "options": [
+        "Absoluta",
+        "relativa",
+        "alias",
+        "vacía"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Identidad:",
+      "options": [
+        "admin compartida",
+        "presente",
+        "texto",
+        "No interactiva mínima"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Registrar tarea es:",
+      "options": [
+        "formato",
+        "ayuda",
+        "Cambio",
+        "Consulta"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Sin resultado:",
+      "options": [
+        "cero",
+        "Desconocido",
+        "Éxito",
+        "Cumplimiento"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Retención se define:",
+      "options": [
+        "Antes",
+        "nunca",
+        "al fallar",
+        "en password"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Lote protege:",
+      "options": [
+        "formato",
+        "firma",
+        "CSV",
+        "Destinos y cliente"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Mejor evidencia:",
+      "options": [
+        "pantalla",
+        "color",
+        "Estado por elemento",
+        "sólo fin"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/11-operaciones-programadas"
+}
