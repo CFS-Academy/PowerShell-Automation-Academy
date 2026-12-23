@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+.env*
+.DS_Store
+coverage/
+
+.venv/
+__pycache__/

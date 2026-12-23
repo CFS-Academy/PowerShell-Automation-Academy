@@ -1,0 +1,274 @@
+{
+  "id": 8,
+  "slug": "08-funciones-modulos",
+  "name": "El arsenal modular",
+  "mission": "Tres equipos copiaron versiones diferentes del mismo script. Debes convertir su contrato en una función avanzada, empaquetarla, controlar lo que se exporta y demostrar que el módulo puede importarse sin contaminar la sesión.",
+  "duration": "6–8 horas",
+  "level": "Intermedio",
+  "lesson": [
+    {
+      "title": "Microlección 1: De script a función avanzada",
+      "body": "**Tiempo estimado:** 4 minutos\n\n## Libreto\n\n**0:00–0:50.** Un script es una unidad ejecutable; una función es una unidad componible\nque puede convivir con otras dentro de un módulo.\n\n**0:50–1:40.** Usa verbo aprobado y sustantivo singular. `Get-Verb` permite descubrir el\nvocabulario y evita nombres que sorprenden al usuario.\n\n**1:40–2:30.** `[CmdletBinding()]` aporta enlace avanzado, parámetros comunes y\n`$PSCmdlet`. Conserva ayuda, validación y objetos de salida.\n\n**2:30–3:20.** Una función pequeña tiene una responsabilidad. Divide helpers internos,\npero no exportes cada detalle.\n\n**3:20–4:00.** Migrar no es envolver líneas con `function`: es preservar y probar contrato.\n\n**Comprobación:** ¿qué parte del script debe permanecer observable tras migrar?\n"
+    },
+    {
+      "title": "Microlección 2: Pipeline y bloques de procesamiento",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Libreto\n\n**0:00–0:50.** `begin` se ejecuta una vez para preparar recursos; `process` una vez por\nobjeto recibido; `end` una vez para finalizar.\n\n**0:50–1:45.** Marca `ValueFromPipeline` o `ValueFromPipelineByPropertyName` sólo cuando\nel contrato sea claro. El nombre y tipo influyen en el enlace.\n\n**1:45–2:40.** No acumules todo el pipeline si puedes emitir objeto por objeto. El\nstreaming reduce memoria y permite que el siguiente comando empiece antes.\n\n**2:40–3:35.** Recursos abiertos en `begin` deben cerrarse incluso si se interrumpe.\nPowerShell 7.3 añadió `clean`, pero diseña compatibilidad según la versión soportada.\n\n**3:35–5:00.** Prueba invocación directa, varios valores y pipeline vacío.\n\n**Comprobación:** ¿cuántas veces corre cada bloque para diez objetos?\n"
+    },
+    {
+      "title": "Microlección 3: Conjuntos de parámetros",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Libreto\n\n**0:00–0:50.** Dos formas válidas de identificar entrada no deben mezclarse. Los conjuntos\nmodelan contratos alternativos, por ejemplo `-Path` o `-LiteralPath`.\n\n**0:50–1:45.** Asigna `ParameterSetName` y un `DefaultParameterSetName` seguro. Cada\nconjunto necesita información suficiente para ser seleccionable.\n\n**1:45–2:40.** Evita explosión combinatoria. Si ocho conjuntos intentan cubrir todas las\nposibilidades, quizá la función tiene varias responsabilidades.\n\n**2:40–3:35.** Inspecciona `$PSCmdlet.ParameterSetName` sólo cuando la implementación\nnecesita distinguir rutas; no dupliques toda la lógica.\n\n**3:35–5:00.** Verifica sintaxis con `Get-Command -Syntax` y prueba combinaciones inválidas.\n\n**Comprobación:** ¿por qué dos parámetros obligatorios alternativos requieren conjuntos?\n"
+    },
+    {
+      "title": "Microlección 4: ShouldProcess y cambios seguros",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Libreto\n\n**0:00–0:50.** Una función que cambia estado declara\n`[CmdletBinding(SupportsShouldProcess)]` para recibir `-WhatIf` y `-Confirm`.\n\n**0:50–1:45.** Declarar soporte no basta. La operación destructiva debe ocurrir dentro de\n`$PSCmdlet.ShouldProcess(target, action)`.\n\n**1:45–2:40.** Haz descubrimiento y validación antes; llama ShouldProcess inmediatamente\nantes del efecto. Describe destino y acción con precisión.\n\n**2:40–3:35.** `-WhatIf` simula la decisión, no prueba permisos ni garantiza éxito futuro.\nLa operación real aún necesita validación posterior.\n\n**3:35–5:00.** Las funciones `Get-*` no cambian estado y no necesitan ShouldProcess.\n\n**Comprobación:** ¿qué error aparece si se declara soporte pero se omite la llamada?\n"
+    },
+    {
+      "title": "Microlección 5: Arquitectura del módulo",
+      "body": "**Tiempo estimado:** 4 minutos\n\n## Libreto\n\n**0:00–0:50.** Un `.psm1` crea un ámbito de módulo. Sus funciones pueden colaborar sin\npublicar variables o helpers en la sesión del consumidor.\n\n**0:50–1:40.** La superficie pública es un contrato. Exporta sólo comandos soportados y\nmantén helpers privados para poder cambiarlos sin romper usuarios.\n\n**1:40–2:30.** `$PSScriptRoot` permite resolver archivos relativos al módulo, no al\ndirectorio actual del usuario.\n\n**2:30–3:15.** `Import-Module -Force` ayuda durante desarrollo; no es estrategia de\nversionado en producción.\n\n**3:15–4:00.** Prueba una sesión limpia: importa, enumera comandos, ejecuta y elimina.\n\n**Comprobación:** ¿por qué un helper privado reduce acoplamiento?\n"
+    },
+    {
+      "title": "Microlección 6: Manifiesto, exportación y versión",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Libreto\n\n**0:00–0:50.** El manifiesto `.psd1` describe módulo raíz, versión, GUID, requisitos y\nmiembros exportados. Es datos, no lugar para lógica operativa.\n\n**0:50–1:45.** Lista `FunctionsToExport` explícitamente. El comodín hace invisible una\nexpansión accidental de la API.\n\n**1:45–2:40.** Usa versionado semántico: parche para corrección compatible, menor para\ncapacidad compatible y mayor para ruptura de contrato.\n\n**2:40–3:35.** `Test-ModuleManifest` valida estructura y archivos. Después importa y prueba\ncomandos; un manifiesto válido no garantiza lógica correcta.\n\n**3:35–5:00.** Publicar implica propietario, notas de versión, compatibilidad y proceso de\nretiro. Copiar carpetas no sustituye gobierno.\n\n**Comprobación:** ¿por qué validar manifiesto e importar son pruebas distintas?\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1: Importar e inspeccionar",
+      "body": "```powershell\nTest-ModuleManifest ./modules/CfsFileTools/CfsFileTools.psd1\nImport-Module ./modules/CfsFileTools/CfsFileTools.psd1 -Force\nGet-Command -Module CfsFileTools\nGet-Help Get-CfsStaleFile -Full\n```\n\nComprueba que sólo exista `Get-CfsStaleFile` y que el helper privado no sea invocable.\nEl éxito exige manifiesto válido, ayuda visible y superficie pública exacta.\n",
+      "path": "docs/misiones/08-funciones-modulos/laboratorios/lab-01-importar-inspeccionar.md"
+    },
+    {
+      "title": "Laboratorio 2: Alimentar el módulo por pipeline",
+      "body": "```powershell\n'./docs','./scripts' | Get-CfsStaleFile -OlderThanDays 1 -Recurse |\n  Group-Object SourceRoot\n```\n\nPredice cuántas veces corre `begin`, `process` y `end`. Compara invocación por parámetro\ny pipeline, inspecciona el tipo de salida y confirma que cada objeto conserva `SourceRoot`.\n",
+      "path": "docs/misiones/08-funciones-modulos/laboratorios/lab-02-pipeline.md"
+    },
+    {
+      "title": "Laboratorio 3: Gobernar la superficie",
+      "body": "1. Ejecuta `Test-ModuleManifest` y registra versión/GUID.\n2. Enumera funciones exportadas.\n3. Agrega localmente una función helper sin exportarla y vuelve a importar.\n4. Confirma que no aparece en `Get-Command -Module`.\n5. Explica si el cambio requeriría versión parche, menor o mayor.\n\nEl éxito demuestra que implementación interna y API pública evolucionan por separado.\n",
+      "path": "docs/misiones/08-funciones-modulos/laboratorios/lab-03-versionar-exportar.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "¿Qué descubre verbos aprobados?",
+      "options": [
+        "Get-Verb",
+        "Get-Date",
+        "Import",
+        "Format"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué corre una vez antes?",
+      "options": [
+        "begin",
+        "end",
+        "param",
+        "process"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué corre por objeto?",
+      "options": [
+        "manifest",
+        "export",
+        "process",
+        "begin"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué evita acumular?",
+      "options": [
+        "Format",
+        "Streaming",
+        "Global",
+        "Alias"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué modela contratos alternativos?",
+      "options": [
+        "Parameter sets",
+        "CSV",
+        "Scope",
+        "Help"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué agrega WhatIf?",
+      "options": [
+        "Verbose",
+        "OutputType",
+        "Alias",
+        "SupportsShouldProcess"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Dónde debe estar el efecto?",
+      "options": [
+        "help",
+        "manifest",
+        "Dentro de ShouldProcess",
+        "begin"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿WhatIf garantiza éxito real?",
+      "options": [
+        "Sólo local",
+        "Sí",
+        "No",
+        "Siempre"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Archivo del módulo script:",
+      "options": [
+        ".psm1",
+        ".csv",
+        ".xml",
+        ".exe"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Archivo de manifiesto:",
+      "options": [
+        ".ps1",
+        ".dll",
+        ".json",
+        ".psd1"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué resuelve ruta interna?",
+      "options": [
+        "pwd fijo",
+        "global",
+        "PSScriptRoot",
+        "HOME"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué controla API pública?",
+      "options": [
+        "DNS",
+        "Export-ModuleMember/manifiesto",
+        "Format",
+        "Host"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Mejor FunctionsToExport:",
+      "options": [
+        "*",
+        "Lista explícita",
+        "null siempre",
+        "alias"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué valida estructura?",
+      "options": [
+        "Get-Member",
+        "Measure",
+        "Where",
+        "Test-ModuleManifest"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Manifiesto válido prueba lógica?",
+      "options": [
+        "Sólo Windows",
+        "Sólo SSH",
+        "Sí",
+        "No"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Helper interno debe:",
+      "options": [
+        "Ser alias",
+        "Exportarse",
+        "Ser privado",
+        "Ser global"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Corrección compatible incrementa:",
+      "options": [
+        "Patch",
+        "Major",
+        "GUID",
+        "nada"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Ruptura de contrato incrementa:",
+      "options": [
+        "Patch",
+        "alias",
+        "build",
+        "Major"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué audita exportados?",
+      "options": [
+        "Test-Path",
+        "Sort",
+        "Get-Command -Module",
+        "Get-Date"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Mejor prueba:",
+      "options": [
+        "Sólo sintaxis",
+        "Sesión limpia",
+        "Sesión cargada",
+        "Sólo editor"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/08-funciones-modulos"
+}

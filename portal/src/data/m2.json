@@ -1,0 +1,274 @@
+{
+  "id": 2,
+  "slug": "02-pipeline-objetos",
+  "name": "El poder del pipeline",
+  "mission": "Northwind recibe inventarios enormes que nadie puede convertir en decisiones. Tu misión es construir una cadena administrativa que conserve objetos, filtre lo relevante, seleccione datos, ordene prioridades, mida resultados y exporte evidencia.",
+  "duration": "5–7 horas",
+  "level": "Inicial–intermedio",
+  "lesson": [
+    {
+      "title": "Microlección 1: Objetos en movimiento",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nEl operador `|` envía resultados al siguiente comando como objetos identificables.\nCada etapa recibe, procesa y puede emitir objetos nuevos o modificados.\n\n## Libreto para microvideo\n\nCompara una tubería de texto con cajas etiquetadas que conservan tipo y propiedades.\nRecorre `Get-Process | Get-Member` de izquierda a derecha. Explica que los objetos\nnormalmente llegan uno por uno y que la pantalla es el destino final, no el pipeline.\nMuestra que una colección pasada por `-InputObject` puede recibirse como un único\narray, distinto de canalizar sus elementos. Cierra siguiendo siempre el tipo.\n\n## Comprobación rápida\n\n¿Qué viaja entre `Get-Process` y `Get-Member`? Objetos de proceso, no las columnas\ndibujadas en la consola.\n"
+    },
+    {
+      "title": "Microlección 2: Enlace de parámetros",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nEl receptor debe tener un parámetro que acepte entrada del pipeline. PowerShell enlaza\npor valor compatible y, cuando corresponde, por nombre de propiedad.\n\n## Libreto para microvideo\n\nPregunta por qué dos comandos unidos no siempre cooperan. Lee `Get-Help -Full` y\nlocaliza “Accept pipeline input”. Explica enlace por valor: el tipo completo encaja.\nDespués, enlace por nombre: una propiedad coincide con un parámetro receptor. Usa\n`Get-Member` para inspeccionar el emisor y `Get-Command` para los parámetros del\nreceptor. Cierra: el guion no conecta intenciones; conecta contratos.\n\n## Comprobación rápida\n\n¿Cómo diagnosticar incompatibilidad? Compara tipo y propiedades de salida con tipo,\nnombre y aceptación del parámetro de entrada.\n"
+    },
+    {
+      "title": "Microlección 3: Filtrar con intención",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\n`Where-Object` conserva los objetos cuya condición resulte verdadera. `$_` representa\nel objeto actual dentro del bloque.\n\n## Libreto para microvideo\n\nParte de un inventario de procesos. Construye `Where-Object { $_.WorkingSet64 -gt 100MB }`.\nSepara propiedad, operador y valor; explica `-eq`, `-ne`, `-gt`, `-like` y `-match`\nsin confundirlos con asignación. Compara sintaxis de bloque y simplificada. Filtra lo\nmás cerca posible del origen cuando este tenga filtro propio. Cierra probando límites,\nnulos y tipos, no solo el caso feliz.\n\n## Comprobación rápida\n\n¿Filtrar cambia las propiedades? No: decide qué objetos continúan.\n"
+    },
+    {
+      "title": "Microlección 4: Seleccionar y calcular",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\n`Select-Object` elige posiciones o construye objetos con propiedades específicas.\n`-ExpandProperty` devuelve el valor de una propiedad, no el mismo objeto reducido.\n\n## Libreto para microvideo\n\nCompara `Select-Object -First 5` con `-Property Name,Id`. Inspecciona el nuevo tipo\ny sus propiedades. Luego usa una propiedad calculada para convertir bytes a MB con\nnombre explícito. Demuestra `-ExpandProperty Name` y explica por qué downstream recibe\ncadenas. Advierte que seleccionar pronto puede eliminar propiedades necesarias.\nCierra diseñando primero el contrato de salida.\n\n## Comprobación rápida\n\n¿Qué diferencia hay entre `-Property Name` y `-ExpandProperty Name`? El primero\nproduce objetos con propiedad Name; el segundo emite sus valores.\n"
+    },
+    {
+      "title": "Microlección 5: Ordenar, agrupar y medir",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nOrdenar establece prioridad, agrupar revela distribución y medir resume magnitud.\nCada operación necesita una propiedad semántica y un tipo adecuados.\n\n## Libreto para microvideo\n\nOrdena procesos por `WorkingSet64` descendente y toma los cinco primeros. Agrupa un\ninventario por estado y lee `Name` y `Count`. Mide suma, promedio, mínimo y máximo\nsobre una propiedad numérica. Explica que ordenar puede almacenar toda la colección\ny que valores nulos o texto producen resultados engañosos. Cierra: un resumen debe\nconservar unidad, universo y momento de observación.\n\n## Comprobación rápida\n\n¿Por qué `Measure-Object` sin `-Property` no suma memoria? Porque solo cuenta objetos\nsi no se especifica una propiedad medible.\n"
+    },
+    {
+      "title": "Microlección 6: Exportar sin destruir objetos",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\n`Format-Table` y `Format-List` producen instrucciones de presentación. Deben ser el\nfinal para humanos, no una etapa antes de exportar datos.\n\n## Libreto para microvideo\n\nContrasta `Get-Process | Format-Table | Export-Csv` con seleccionar propiedades y\ndespués exportar. En el primer caso el CSV describe objetos de formato. En el segundo,\nregistra datos administrativos. Explica `-NoTypeInformation`, codificación, delimitador\ny sobrescritura consciente. Importa el CSV y valida filas, encabezados y tipos que se\nserializan como texto. Cierra: datos primero, presentación al final.\n\n## Comprobación rápida\n\n¿Dónde colocar `Format-Table`? Al final de una rama destinada a pantalla; nunca antes\nde `Export-Csv`.\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1: Seguir el objeto",
+      "body": "## Objetivo\n\nDocumentar tipo, cardinalidad y propiedades a través de una canalización.\n\n## Actividades\n\n1. Importa `datos/servidores.csv` y examina su tipo.\n2. Canaliza a `Get-Member` y registra propiedades.\n3. Filtra producción; cuenta antes y después.\n4. Ordena por CPU descendente.\n5. Selecciona Name, Status y CpuPercent.\n6. Explica qué cambió en cada etapa.\n\n## Aceptación\n\nLa respuesta identifica que los valores importados son texto y evita asumir orden\nnumérico sin conversión explícita.\n",
+      "path": "docs/misiones/02-pipeline-objetos/laboratorios/lab-01-seguir-objeto.md"
+    },
+    {
+      "title": "Laboratorio 2: Resumen operativo",
+      "body": "## Objetivo\n\nCrear decisiones a partir de objetos sin perder trazabilidad.\n\n## Actividades\n\n1. Obtén servidores Production con CPU mayor o igual a 60.\n2. Ordena por CPU descendente.\n3. Crea `CpuValue` numérico y `MemoryValueGB`.\n4. Agrupa el inventario por Status.\n5. Calcula promedio y máximo de CPU para Production.\n6. Contrasta el resumen con las filas originales.\n\n## Aceptación\n\nIncluye universo, cantidad, unidad, momento y tratamiento de valores nulos.\n",
+      "path": "docs/misiones/02-pipeline-objetos/laboratorios/lab-02-resumen-operativo.md"
+    },
+    {
+      "title": "Laboratorio 3: Exportación verificable",
+      "body": "## Objetivo\n\nGenerar y validar un CSV administrativo.\n\n## Actividades\n\n1. Ejecuta `New-PipelineInventoryReport.ps1` con los datos de laboratorio.\n2. Confirma que el archivo no exista antes o usa `-Force` conscientemente.\n3. Importa el resultado.\n4. Verifica encabezados, cinco filas Production y orden descendente por CPU.\n5. Demuestra en un archivo temporal por qué `Format-Table | Export-Csv` es incorrecto.\n\n    ./scripts/pipeline/New-PipelineInventoryReport.ps1 -InputPath ./docs/misiones/02-pipeline-objetos/laboratorios/datos/servidores.csv -OutputPath ./artifacts/production.csv\n\n## Aceptación\n\nEl informe contiene Name, Status, CpuPercent, MemoryGB y Owner; la validación se hace\nsobre datos reimportados, no mediante inspección visual.\n",
+      "path": "docs/misiones/02-pipeline-objetos/laboratorios/lab-03-exportacion.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "`|` envía:",
+      "options": [
+        "Teclas",
+        "Permisos",
+        "Objetos",
+        "Capturas"
+      ],
+      "answer": 2,
+      "why": "Conserva objetos entre comandos."
+    },
+    {
+      "prompt": "El pipeline avanza:",
+      "options": [
+        "Al azar",
+        "Izquierda a derecha",
+        "Derecha a izquierda",
+        "Paralelo siempre"
+      ],
+      "answer": 1,
+      "why": "Cada etapa alimenta a la siguiente."
+    },
+    {
+      "prompt": "Receptor compatible requiere:",
+      "options": [
+        "Parámetro de pipeline",
+        "GUI",
+        "Alias",
+        "CSV"
+      ],
+      "answer": 0,
+      "why": "Debe declarar aceptación de entrada."
+    },
+    {
+      "prompt": "Enlace por valor compara:",
+      "options": [
+        "Colores",
+        "Usuarios",
+        "Regiones",
+        "Tipos"
+      ],
+      "answer": 3,
+      "why": "Busca un tipo compatible."
+    },
+    {
+      "prompt": "Enlace por propiedad usa:",
+      "options": [
+        "Alias",
+        "Formato",
+        "Nombre compatible",
+        "Posición visual"
+      ],
+      "answer": 2,
+      "why": "Asocia propiedad y parámetro por nombre."
+    },
+    {
+      "prompt": "`$_` representa:",
+      "options": [
+        "Módulo",
+        "Objeto actual",
+        "Todos",
+        "Error"
+      ],
+      "answer": 1,
+      "why": "Es el objeto que se evalúa."
+    },
+    {
+      "prompt": "Where-Object:",
+      "options": [
+        "Filtra objetos",
+        "Ordena",
+        "Exporta",
+        "Formatea"
+      ],
+      "answer": 0,
+      "why": "Conserva los que cumplen la condición."
+    },
+    {
+      "prompt": "`-gt` significa:",
+      "options": [
+        "Igual",
+        "Coincide regex",
+        "Asigna",
+        "Mayor que"
+      ],
+      "answer": 3,
+      "why": "Es el operador greater than."
+    },
+    {
+      "prompt": "Select -Property devuelve:",
+      "options": [
+        "CSV",
+        "Booleano",
+        "Objetos proyectados",
+        "Solo pantalla"
+      ],
+      "answer": 2,
+      "why": "Crea una proyección con esas propiedades."
+    },
+    {
+      "prompt": "ExpandProperty devuelve:",
+      "options": [
+        "Módulos",
+        "Valores",
+        "Objetos originales",
+        "Ayuda"
+      ],
+      "answer": 1,
+      "why": "Cambia el contrato al valor."
+    },
+    {
+      "prompt": "Sort-Object usa:",
+      "options": [
+        "Propiedades",
+        "Capturas",
+        "Comentarios",
+        "Permisos"
+      ],
+      "answer": 0,
+      "why": "Compara valores de propiedades."
+    },
+    {
+      "prompt": "Descending ordena:",
+      "options": [
+        "Menor a mayor",
+        "Aleatorio",
+        "No ordena",
+        "Mayor a menor"
+      ],
+      "answer": 3,
+      "why": "Invierte el orden ascendente."
+    },
+    {
+      "prompt": "Group-Object produce:",
+      "options": [
+        "CSV",
+        "Formato",
+        "Grupos y conteos",
+        "Promedios siempre"
+      ],
+      "answer": 2,
+      "why": "Conserva agrupaciones y cantidad."
+    },
+    {
+      "prompt": "Measure sin propiedad:",
+      "options": [
+        "Filtra",
+        "Cuenta",
+        "Suma memoria",
+        "Ordena"
+      ],
+      "answer": 1,
+      "why": "Cuenta objetos recibidos."
+    },
+    {
+      "prompt": "Promedio necesita:",
+      "options": [
+        "Propiedad numérica",
+        "Alias",
+        "GUI",
+        "Módulo remoto"
+      ],
+      "answer": 0,
+      "why": "Debe poder calcularse."
+    },
+    {
+      "prompt": "Import-Csv entrega valores normalmente como:",
+      "options": [
+        "Enteros garantizados",
+        "Procesos",
+        "Métodos",
+        "Texto"
+      ],
+      "answer": 3,
+      "why": "Requieren conversión si se usarán numéricamente."
+    },
+    {
+      "prompt": "Format-Table produce:",
+      "options": [
+        "Procesos",
+        "Tipos originales",
+        "Instrucciones de formato",
+        "CSV"
+      ],
+      "answer": 2,
+      "why": "Está destinado al sistema de presentación."
+    },
+    {
+      "prompt": "Antes de Export-Csv:",
+      "options": [
+        "Restart",
+        "Seleccionar datos",
+        "Format-Table",
+        "Clear-Host"
+      ],
+      "answer": 1,
+      "why": "Define el contrato del archivo."
+    },
+    {
+      "prompt": "Validar exportación implica:",
+      "options": [
+        "Reimportar y comprobar",
+        "Mirar nombre",
+        "Confiar",
+        "Formatear"
+      ],
+      "answer": 0,
+      "why": "Verifica el artefacto real."
+    },
+    {
+      "prompt": "Pipeline mantenible se construye:",
+      "options": [
+        "De memoria",
+        "Sin tipos",
+        "Con alias",
+        "Por etapas"
+      ],
+      "answer": 3,
+      "why": "Facilita comprobar tipo, cantidad y efecto."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/02-pipeline-objetos"
+}

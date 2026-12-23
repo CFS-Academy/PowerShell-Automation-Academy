@@ -1,0 +1,274 @@
+{
+  "id": 9,
+  "slug": "09-diagnostico",
+  "name": "La sala de diagnóstico",
+  "mission": "Una tarea nocturna termina “correctamente”, pero omite tres rutas y nadie puede explicar por qué. Debes convertir fallos en evidencia: clasificar, capturar, contextualizar, depurar y registrar sin ocultar resultados válidos.",
+  "duration": "6–8 horas",
+  "level": "Intermedio",
+  "lesson": [
+    {
+      "title": "Microlección 1: Anatomía del error",
+      "body": "**Tiempo estimado:** 4 minutos\n\nUn error no terminante escribe al error stream y puede continuar; uno terminante detiene\nla instrucción o alcance. `ErrorRecord` contiene excepción, categoría, identificador,\ndestino y detalles. `$Error[0]` ayuda a investigar, pero no es contrato de aplicación.\n\n**Libreto:** 0:00 problema; 0:45 streams; 1:30 ErrorRecord; 2:30 terminación; 3:20 cierre.\n\n**Comprobación:** ¿por qué ver texto rojo no demuestra que `catch` se ejecutará?\n"
+    },
+    {
+      "title": "Microlección 2: Try, catch y finally",
+      "body": "**Tiempo estimado:** 5 minutos\n\n`try` delimita la operación; `catch` maneja errores terminantes; `finally` libera recursos\nsiempre. Usa `-ErrorAction Stop` en la llamada crítica, no cambies preferencias globales\nsin necesidad. Captura tipos específicos antes del `catch` general.\n\n**Libreto:** 0:00 contrato; 0:50 Stop; 1:50 catches específicos; 3:00 finally; 4:10 prueba.\n\n**Comprobación:** ¿qué convierte un error no terminante en capturable?\n"
+    },
+    {
+      "title": "Microlección 3: Contexto sin ocultamiento",
+      "body": "**Tiempo estimado:** 4 minutos\n\nAgrega operación, elemento y correlación, pero conserva la excepción original. `throw`\ndentro de `catch` relanza el error actual; crear sólo un texto pierde tipo y pila. No\nuses `catch {}` vacío ni conviertas fallo en resultado exitoso.\n\n**Libreto:** 0:00 contexto; 1:00 error original; 2:00 relanzar; 3:00 anti-patrones.\n\n**Comprobación:** ¿qué información debe sobrevivir al agregar contexto?\n"
+    },
+    {
+      "title": "Microlección 4: Depuración controlada",
+      "body": "**Tiempo estimado:** 5 minutos\n\n`Set-PSBreakpoint` detiene por línea, comando o variable. Inspecciona valores y\n`Get-PSCallStack`, avanza y elimina breakpoints al terminar. `Write-Debug` ofrece puntos\nde observación activados con `-Debug`; no sustituye pruebas ni debe exponer secretos.\n\n**Libreto:** 0:00 hipótesis; 0:50 breakpoint; 2:00 pila; 3:10 debug stream; 4:20 limpieza.\n\n**Comprobación:** ¿cuándo elegir breakpoint de variable frente a línea?\n"
+    },
+    {
+      "title": "Microlección 5: Streams y transcripción",
+      "body": "**Tiempo estimado:** 4 minutos\n\nSalida, error, verbose, warning, debug e information tienen consumidores distintos.\n`Start-Transcript` registra una sesión para auditoría humana, pero no garantiza capturar\ntodo ni crea un esquema consultable. No mezcles secretos ni uses transcripción como log.\n\n**Libreto:** 0:00 streams; 1:10 preferencias; 2:10 transcripción; 3:10 límites.\n\n**Comprobación:** ¿por qué una transcripción no reemplaza JSON estructurado?\n"
+    },
+    {
+      "title": "Microlección 6: Registro estructurado",
+      "body": "**Tiempo estimado:** 5 minutos\n\nCada evento necesita UTC, correlación, nivel, operación, elemento, resultado y error\nsanitizado. JSON Lines permite un evento por línea. Define esquema, política de retención\ny acceso; nunca registres credenciales. Salida de negocio y eventos son artefactos separados.\n\n**Libreto:** 0:00 preguntas; 0:50 esquema; 2:00 correlación; 3:00 privacidad; 4:10 cierre.\n\n**Comprobación:** ¿qué campos permiten reconstruir una ejecución?\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1: Clasificar",
+      "body": "Ejecuta `Get-Item` sobre una ruta inexistente con `Continue` y `Stop` dentro de\n`try/catch`. Registra continuidad, captura, tipo de excepción y categoría. Explica por\nqué sólo una variante activa `catch`.\n",
+      "path": "docs/misiones/09-diagnostico/laboratorios/lab-01-clasificar.md"
+    },
+    {
+      "title": "Laboratorio 2: Depurar",
+      "body": "Establece breakpoint de comando en `Get-Item` para el script, inspecciona parámetros y\npila, continúa y elimina el breakpoint. Repite con `-Debug`. No modifiques datos.\n",
+      "path": "docs/misiones/09-diagnostico/laboratorios/lab-02-depurar.md"
+    },
+    {
+      "title": "Laboratorio 3: Evidencia JSONL",
+      "body": "Ejecuta `Invoke-PathDiagnostic.ps1` con dos rutas válidas y una ausente. Confirma tres\nresultados, tres líneas JSON válidas, una correlación común y ausencia de credenciales.\n",
+      "path": "docs/misiones/09-diagnostico/laboratorios/lab-03-jsonl.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "¿Qué captura catch?",
+      "options": [
+        "Todo texto",
+        "Verbose",
+        "Formato",
+        "Terminantes"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué promueve un error?",
+      "options": [
+        "CSV",
+        "Debug",
+        "ErrorAction Stop",
+        "Host"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué siempre corre?",
+      "options": [
+        "begin",
+        "finally",
+        "catch",
+        "trap"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué conserva contexto?",
+      "options": [
+        "ErrorRecord",
+        "string",
+        "color",
+        "alias"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "¿Qué relanza actual?",
+      "options": [
+        "return",
+        "exit 0",
+        "format",
+        "throw"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Breakpoint por cambio:",
+      "options": [
+        "CSV",
+        "Help",
+        "Variable",
+        "Línea sólo"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Pila actual:",
+      "options": [
+        "Measure",
+        "Get-PSCallStack",
+        "Get-Date",
+        "Sort"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Diagnóstico opcional:",
+      "options": [
+        "Write-Debug",
+        "Write-Output",
+        "Host",
+        "return"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Transcripción es:",
+      "options": [
+        "esquema JSON",
+        "métrica",
+        "secreto",
+        "Registro humano"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Correlación identifica:",
+      "options": [
+        "módulo",
+        "alias",
+        "Ejecución",
+        "color"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "JSONL contiene:",
+      "options": [
+        "binario",
+        "Evento por línea",
+        "Tabla",
+        "XML"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Logs deben excluir:",
+      "options": [
+        "Secretos",
+        "UTC",
+        "operación",
+        "nivel"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Fallo parcial requiere:",
+      "options": [
+        "ocultar",
+        "exit 0",
+        "borrar",
+        "Política explícita"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "ErrorAction por comando:",
+      "options": [
+        "formato",
+        "help",
+        "Limita alcance",
+        "global"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Breakpoints al final:",
+      "options": [
+        "ocultar",
+        "Eliminar",
+        "exportar",
+        "firmar"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Salida y log:",
+      "options": [
+        "Separados",
+        "iguales",
+        "Host",
+        "global"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Categoría vive en:",
+      "options": [
+        "CSV",
+        "alias",
+        "prompt",
+        "ErrorRecord"
+      ],
+      "answer": 3,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Finally es ideal para:",
+      "options": [
+        "formatear",
+        "validar set",
+        "Liberar recursos",
+        "ocultar"
+      ],
+      "answer": 2,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Transcript reemplaza telemetría:",
+      "options": [
+        "Windows",
+        "No",
+        "Sí",
+        "Siempre"
+      ],
+      "answer": 1,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    },
+    {
+      "prompt": "Éxito real exige:",
+      "options": [
+        "Cobertura verificable",
+        "Sin rojo",
+        "texto verde",
+        "exit fijo"
+      ],
+      "answer": 0,
+      "why": "Revisa la microlección y el laboratorio asociados."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/09-diagnostico"
+}

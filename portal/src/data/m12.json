@@ -1,0 +1,164 @@
+{
+  "id": 12,
+  "slug": "12-operacion-aurora",
+  "name": "Operación Aurora",
+  "mission": "Northwind necesita un inventario nocturno de sistema operativo y capacidad para servidores Windows autorizados. El resultado debe alimentar Operaciones y un resumen ejecutivo, sin secretos embebidos ni cambios en los equipos.",
+  "duration": "10–14 horas",
+  "level": "Proyecto integrador",
+  "lesson": [
+    {
+      "title": "Microlección 1: Definir el contrato",
+      "body": "**Tiempo estimado:** 5 minutos\n\nParte de preguntas empresariales, no de cmdlets. Define alcance, exclusiones, propietario,\nconsumidores, frescura, campos, unidades y éxito. Un requisito “inventariar todos” no es\nejecutable hasta conocer fuente autorizada y significado de ausencia.\n\n**Libreto:** 0:00 problema; 1:00 consumidores; 2:00 contrato; 3:30 aceptación; 4:30 gate.\n"
+    },
+    {
+      "title": "Microlección 2: Diseñar la arquitectura",
+      "body": "**Tiempo estimado:** 5 minutos\n\nDibuja inventario → validación → lotes → sesión → consulta CIM → modelo canónico →\nartefactos → evidencia. Separa control plane de data plane y lectura de cualquier futuro\ncambio. Declara identidad, transporte, límites y fronteras de confianza.\n\n**Comprobación:** ¿dónde se valida cada contrato y quién es dueño del fallo?\n"
+    },
+    {
+      "title": "Microlección 3: Construir un vertical slice",
+      "body": "**Tiempo estimado:** 5 minutos\n\nEntrega primero un camino completo para un host local y una clase: entrada, consulta,\nobjeto, log, exportación y validación. El vertical slice revela incompatibilidades entre\ncapas antes de construir volumen. Automatiza pruebas de contrato y variantes inválidas.\n"
+    },
+    {
+      "title": "Microlección 4: Pilotar y observar",
+      "body": "**Tiempo estimado:** 5 minutos\n\nEl piloto usa pocos hosts representativos, ventana aprobada y criterio de pausa. Compara\ncobertura, exactitud, duración, carga y fallos contra línea base. Conserva correlación y\nno amplía permisos para mejorar artificialmente el porcentaje.\n"
+    },
+    {
+      "title": "Microlección 5: Operacionalizar",
+      "body": "**Tiempo estimado:** 5 minutos\n\nFija versión, ruta absoluta, identidad mínima, schedule, timeout, reintento y retención.\nDefine alertas, checkpoint, reanudación, rollback del despliegue y runbook. Programar no\nconvierte un prototipo en servicio; operación implica propietario y presupuesto de fallo.\n"
+    },
+    {
+      "title": "Microlección 6: Defender y transferir",
+      "body": "**Tiempo estimado:** 5 minutos\n\nPresenta decisión, alternativas, riesgos, evidencia y límites. Demuestra fallo controlado,\nno sólo camino feliz. Otro operador debe poder ejecutar el runbook sin conocimiento oral.\nLa transferencia termina cuando el receptor reproduce, diagnostica y recupera.\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1 — Construir y validar el dossier",
+      "body": "## Objetivo\n\nConvertir una solicitud ambigua en un contrato operativo comprobable.\n\n## Procedimiento\n\n1. Revisa `datos/aurora-dossier.json` y relaciona cada campo con una decisión.\n2. Ejecuta:\n\n   ```powershell\n   ./scripts/capstone/Test-AuroraDossier.ps1 -Path ./docs/misiones/12-operacion-aurora/laboratorios/datos/aurora-dossier.json\n   ```\n\n3. Copia el dossier y cambia `Approved` a `false`. Confirma que el validador lo rechaza.\n4. Restaura el valor y agrega `\"Password\": \"NoDebeExistir\"`. Confirma que también se rechaza.\n5. Documenta por qué una validación previa reduce el riesgo sin abrir conexiones ni efectuar cambios.\n\n## Evidencia\n\nConserva las dos salidas rechazadas y la salida válida. Identifica la puerta protegida por cada regla.\n",
+      "path": "docs/misiones/12-operacion-aurora/laboratorios/lab-01-dossier.md"
+    },
+    {
+      "title": "Laboratorio 2 — Probar una sección vertical",
+      "body": "## Objetivo\n\nDemostrar el flujo completo con una entrada pequeña antes del piloto remoto.\n\n## Procedimiento\n\n1. Usa dos objetos locales que representen sistema operativo y capacidad de disco.\n2. Normaliza sus propiedades en un único objeto por servidor.\n3. Añade `CollectedAt`, `ComputerName`, `Status` y `ErrorMessage`.\n4. Exporta el mismo resultado a CSV para consumo humano y JSONL para procesamiento.\n5. Simula un servidor fallido: conserva una fila con `Status = 'Failed'` en lugar de ocultarlo.\n6. Repite la ejecución y verifica que los nombres de columna y tipos esperados no cambian.\n\n## Criterios de aceptación\n\n- La salida responde la pregunta empresarial.\n- Un fallo parcial permanece visible.\n- Adquisición, transformación y exportación pueden probarse por separado.\n- La prueba no abre sesiones remotas ni modifica equipos.\n\n## Reto\n\nEscribe una aserción que falle si `FreeSpaceGB` es negativo o si falta `ComputerName`.\n",
+      "path": "docs/misiones/12-operacion-aurora/laboratorios/lab-02-vertical-slice.md"
+    },
+    {
+      "title": "Laboratorio 3 — Defender y transferir la operación",
+      "body": "## Objetivo\n\nPreparar el paso de una solución técnica a una capacidad operativa sostenible.\n\n## Procedimiento\n\n1. Define las condiciones de inicio, éxito, degradación y detención.\n2. Diseña un piloto con un equipo autorizado, concurrencia mínima y ventana definida.\n3. Crea una matriz con cinco fallos: equipo inaccesible, autenticación fallida, disco de salida lleno, ejecución duplicada y esquema inesperado.\n4. Para cada fallo indica detección, impacto, acción inmediata, recuperación y escalamiento.\n5. Redacta un runbook que incluya prerequisitos, ejecución, validación, rollback y retención.\n6. Presenta la defensa de cinco minutos y registra la aceptación o los pendientes.\n\n## Evidencia de transferencia\n\nOtra persona debe poder explicar dónde están los logs, cómo distinguir éxito parcial de éxito total y cuándo no debe reintentar.\n",
+      "path": "docs/misiones/12-operacion-aurora/laboratorios/lab-03-defensa-transferencia.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Un servidor no responde durante el inventario. ¿Cuál es la mejor representación?",
+      "options": [
+        "Omitirlo",
+        "Marcarlo conforme",
+        "Emitir un registro fallido con contexto",
+        "Reintentar indefinidamente"
+      ],
+      "answer": 2,
+      "why": "El fallo es parte del resultado y debe conservar contexto."
+    },
+    {
+      "prompt": "¿Qué debe ocurrir antes de un piloto remoto?",
+      "options": [
+        "Aprobar diseño y superar una sección vertical local",
+        "Aumentar concurrencia",
+        "Publicar credenciales",
+        "Programar la tarea"
+      ],
+      "answer": 0,
+      "why": "Esas puertas reducen riesgo antes de usar conectividad real."
+    },
+    {
+      "prompt": "¿Qué separación facilita las pruebas?",
+      "options": [
+        "CSV antes de consultar",
+        "Logs sin objetos",
+        "Un único bloque global",
+        "Adquisición, transformación, salida y control"
+      ],
+      "answer": 3,
+      "why": "Cada etapa puede probarse y reemplazarse de forma independiente."
+    },
+    {
+      "prompt": "¿Cuál es el uso más seguro de una identidad?",
+      "options": [
+        "Token en el script",
+        "Contraseña en JSON",
+        "Cuenta personal administrativa",
+        "Identidad aprobada con mínimo privilegio"
+      ],
+      "answer": 3,
+      "why": "Aplica mínimo privilegio y evita secretos persistentes."
+    },
+    {
+      "prompt": "El piloto tarda demasiado. ¿Qué acción es correcta primero?",
+      "options": [
+        "Quitar límites",
+        "Medir el cuello de botella y ajustar dentro del riesgo aprobado",
+        "Duplicar reintentos",
+        "Ocultar fallos"
+      ],
+      "answer": 1,
+      "why": "La evidencia debe guiar cualquier ajuste operativo."
+    },
+    {
+      "prompt": "¿Qué demuestra que la solución es transferible?",
+      "options": [
+        "Otro operador puede ejecutarla y recuperarla con el runbook",
+        "Tiene muchas líneas",
+        "No produce logs",
+        "Solo funciona con su autor"
+      ],
+      "answer": 0,
+      "why": "La transferencia elimina la dependencia del autor."
+    },
+    {
+      "prompt": "¿Por qué conservar una fila de fallo?",
+      "options": [
+        "Para evitar excepciones",
+        "Para guardar secretos",
+        "Para inflar el informe",
+        "Para distinguir ausencia de datos de cumplimiento"
+      ],
+      "answer": 3,
+      "why": "Sin esa fila, un equipo desconocido puede parecer conforme."
+    },
+    {
+      "prompt": "¿Qué control evita ampliar accidentalmente el alcance?",
+      "options": [
+        "Omitir el dossier",
+        "Aceptar `*`",
+        "Validar una lista explícita aprobada",
+        "Usar todos los equipos del dominio"
+      ],
+      "answer": 2,
+      "why": "Una lista explícita permite revisar y limitar el alcance."
+    },
+    {
+      "prompt": "¿Qué debe acompañar una tarea programada?",
+      "options": [
+        "Solo el script",
+        "Propietario, logs, alertas, recuperación y retención",
+        "Una sesión interactiva",
+        "Una contraseña"
+      ],
+      "answer": 1,
+      "why": "La automatización requiere controles de operación y recuperación."
+    },
+    {
+      "prompt": "¿Cuál es la evidencia más fuerte para pasar a producción?",
+      "options": [
+        "Criterios aceptados y evidencia del piloto autorizado",
+        "Una captura sin fecha",
+        "Una ejecución local aislada",
+        "Una promesa"
+      ],
+      "answer": 0,
+      "why": "Combina autorización, criterios verificables y comportamiento observado."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/12-operacion-aurora"
+}

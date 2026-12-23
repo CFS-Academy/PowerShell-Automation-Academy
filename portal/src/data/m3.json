@@ -1,0 +1,274 @@
+{
+  "id": 3,
+  "slug": "03-proveedores-rutas",
+  "name": "Más allá del sistema de archivos",
+  "mission": "Adventure Works mantiene procedimientos distintos para archivos, variables, certificados y registro. Tu misión es usar proveedores y PSDrives como un lenguaje administrativo común, reconociendo sus límites antes de consultar o cambiar datos.",
+  "duration": "4–6 horas",
+  "level": "Intermedio",
+  "lesson": [
+    {
+      "title": "Microlección 1: Una interfaz para muchos almacenes",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nUn proveedor adapta un almacén a una interfaz parecida al sistema de archivos. La\nunidad ofrece un punto de entrada; no es necesariamente un disco.\n\n## Libreto para microvideo\n\nAbre `Env:`, `Variable:` y una unidad de archivos con `Get-ChildItem`. Distingue\nproveedor, PSDrive, contenedor, elemento y propiedad. Explica que la consistencia\nreduce vocabulario, pero los objetos y operaciones siguen siendo distintos. Presenta\n`Get-PSProvider` y ayuda de categoría Provider. Cierra: interfaz común no significa\nsemántica idéntica.\n\n## Comprobación rápida\n\n¿Qué es `Env:`? Una PSDrive respaldada por el proveedor Environment.\n"
+    },
+    {
+      "title": "Microlección 2: PSDrives y capacidades",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\n`Get-PSDrive` muestra puntos de entrada de la sesión. Cada proveedor decide qué\ncmdlets, capacidades y parámetros dinámicos admite.\n\n## Libreto para microvideo\n\nRelaciona `Get-PSProvider` con `Get-PSDrive`. Examina Provider, Root y CurrentLocation.\nCompara FileSystem, Environment y Variable; en Windows, añade Registry y Certificate.\nUsa `Get-Help <Proveedor>` para descubrir comportamiento. Explica parámetros dinámicos:\naparecen solo en el contexto que los aporta. Cierra verificando capacidades antes de\nreutilizar una receta.\n\n## Comprobación rápida\n\n¿Por qué un parámetro puede aparecer solo en `Cert:`? Porque el proveedor lo añade\ndinámicamente para ese almacén.\n"
+    },
+    {
+      "title": "Microlección 3: Ubicaciones y rutas",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nLa ubicación actual es un contexto implícito. Una ruta calificada por unidad comunica\nmejor la intención y funciona sin cambiar de ubicación.\n\n## Libreto para microvideo\n\nUsa `Get-Location`, `Set-Location`, `Push-Location` y `Pop-Location`. Compara rutas\nabsolutas, relativas, `.`, `..` y `~`. Muestra que PowerShell conserva ubicación por\nunidad y que el directorio del proceso puede diferir. Ejecuta `Get-ChildItem Env:`\ndesde FileSystem para evitar navegar. Cierra: en scripts, favorece rutas explícitas.\n\n## Comprobación rápida\n\n¿Qué riesgo tiene depender de `.`? El resultado cambia según dónde comenzó la sesión.\n"
+    },
+    {
+      "title": "Microlección 4: Elementos y propiedades",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\n`Get-Item` opera sobre un elemento; `Get-ChildItem` enumera contenido. Las propiedades\ndel proveedor pueden requerir `Get-ItemProperty` y no siempre son elementos hijos.\n\n## Libreto para microvideo\n\nCompara un archivo, una variable y, en Windows, una clave de registro. Usa\n`Get-Member` para revelar tipos. Explica que valores del registro son propiedades de\nla clave, no hijos. Separa verbos de consulta de `New`, `Set`, `Remove` y `Clear`.\nIntroduce `-WhatIf` solo después de confirmar soporte. Cierra: mismo cmdlet, objetos\ny efectos distintos.\n\n## Comprobación rápida\n\n¿Por qué `Get-ChildItem` no garantiza listar todas las “cosas” internas? Porque el\nproveedor decide qué representa como hijo y qué como propiedad.\n"
+    },
+    {
+      "title": "Microlección 5: Comodines y rutas literales",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\n`*`, `?` y `[]` forman patrones. `-Path` puede interpretarlos; `-LiteralPath` trata\nel valor exactamente como fue escrito.\n\n## Libreto para microvideo\n\nBusca `*.log` y explica cero o más caracteres. Añade `?` y rangos. Crea mentalmente\nel archivo `report[1].txt`: con `-Path` los corchetes son patrón; con `-LiteralPath`\nson parte del nombre. Distingue comodines de expresiones regulares. Advierte que la\ncompatibilidad depende del parámetro y proveedor. Cierra eligiendo literal para rutas\nrecibidas como datos.\n\n## Comprobación rápida\n\n¿Qué usar con un nombre que contiene corchetes? `-LiteralPath`, salvo que se busque\ndeliberadamente un patrón.\n"
+    },
+    {
+      "title": "Microlección 6: Rutas seguras y portables",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nConstruir, validar y resolver son operaciones distintas: `Join-Path` compone,\n`Test-Path` comprueba y `Resolve-Path` obtiene coincidencias existentes.\n\n## Libreto para microvideo\n\nContrasta concatenar cadenas con `Join-Path`. Valida existencia y `-PathType Leaf` o\n`Container`. Usa `Resolve-Path` para convertir coincidencias en rutas concretas.\nExplica que validar antes no elimina una carrera entre comprobación y uso. Prefiere\n`$PSScriptRoot` para recursos junto al script y evita rutas personales codificadas.\nCierra registrando proveedor, ruta resuelta y propósito.\n\n## Comprobación rápida\n\n¿`Join-Path` garantiza existencia? No; solo combina según reglas del proveedor.\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1: Cartografiar proveedores",
+      "body": "## Objetivo\n\nCrear un mapa real de la sesión.\n\n## Actividades\n\n1. Ejecuta `Get-PSProvider` y `Get-PSDrive`.\n2. Relaciona cada unidad con proveedor y raíz.\n3. Consulta ayuda de FileSystem, Environment y Variable.\n4. Registra capacidades, tipo de objeto y disponibilidad por plataforma.\n5. Enumera cada almacén sin modificarlo.\n\n## Aceptación\n\nEl mapa diferencia correctamente proveedor y unidad y no inventa unidades ausentes.\n",
+      "path": "docs/misiones/03-proveedores-rutas/laboratorios/lab-01-cartografiar-proveedores.md"
+    },
+    {
+      "title": "Laboratorio 2: Rutas y comodines",
+      "body": "## Objetivo\n\nResolver rutas predecibles en un espacio aislado.\n\n## Actividades\n\n1. Crea manualmente una carpeta temporal con archivos `app.log`, `api.log` y\n   `report[1].txt`.\n2. Combina rutas con `Join-Path`.\n3. Compara `-Path *.log` y `-LiteralPath 'report[1].txt'`.\n4. Valida Leaf y Container con `Test-Path`.\n5. Resuelve coincidencias y registra rutas completas.\n6. Elimina la carpeta al finalizar.\n\n## Aceptación\n\nExplica por qué los corchetes cambian de significado entre Path y LiteralPath.\n",
+      "path": "docs/misiones/03-proveedores-rutas/laboratorios/lab-02-rutas-comodines.md"
+    },
+    {
+      "title": "Laboratorio 3: Inventario seguro de rutas",
+      "body": "## Objetivo\n\nValidar rutas sin cambiar datos ni depender de la ubicación actual.\n\n    ./scripts/providers/Test-ProviderPathInventory.ps1 -Path ./README.md,Env:PATH,Variable:PSVersionTable\n\n## Actividades\n\n1. Ejecuta el script desde dos ubicaciones usando rutas absolutas para comparar.\n2. Revisa Provider, Exists, PathType y ResolvedPath.\n3. Añade una ruta inexistente y otra con comodín.\n4. Explica qué resultados dependen de plataforma.\n\n## Aceptación\n\nEl inventario distingue inexistencia, literal y patrón; no modifica proveedores.\n",
+      "path": "docs/misiones/03-proveedores-rutas/laboratorios/lab-03-inventario-seguro.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Proveedor es:",
+      "options": [
+        "Script",
+        "Adaptador de almacén",
+        "Disco siempre",
+        "Usuario"
+      ],
+      "answer": 1,
+      "why": "Expone un almacén mediante una interfaz administrativa."
+    },
+    {
+      "prompt": "PSDrive es:",
+      "options": [
+        "Punto de entrada",
+        "Proveedor",
+        "Archivo",
+        "Método"
+      ],
+      "answer": 0,
+      "why": "Es una entrada a un proveedor."
+    },
+    {
+      "prompt": "Get-PSProvider descubre:",
+      "options": [
+        "Solo discos",
+        "CSV",
+        "Procesos",
+        "Proveedores"
+      ],
+      "answer": 3,
+      "why": "Enumera proveedores cargados."
+    },
+    {
+      "prompt": "Get-PSDrive muestra:",
+      "options": [
+        "Ayuda",
+        "Alias únicamente",
+        "Unidades",
+        "Métodos"
+      ],
+      "answer": 2,
+      "why": "Muestra unidades de la sesión."
+    },
+    {
+      "prompt": "Env: usa proveedor:",
+      "options": [
+        "Certificate",
+        "Environment",
+        "FileSystem",
+        "Registry"
+      ],
+      "answer": 1,
+      "why": "Expone variables de entorno."
+    },
+    {
+      "prompt": "Registry está disponible:",
+      "options": [
+        "En Windows",
+        "En toda plataforma",
+        "Solo Linux",
+        "Nunca"
+      ],
+      "answer": 0,
+      "why": "Es específico de Windows."
+    },
+    {
+      "prompt": "Parámetro dinámico depende de:",
+      "options": [
+        "CPU",
+        "Usuario",
+        "CSV",
+        "Contexto/proveedor"
+      ],
+      "answer": 3,
+      "why": "El proveedor puede añadirlo."
+    },
+    {
+      "prompt": "Get-Location devuelve:",
+      "options": [
+        "PATH",
+        "Módulo",
+        "Ubicación actual",
+        "Raíz siempre"
+      ],
+      "answer": 2,
+      "why": "Indica contexto implícito."
+    },
+    {
+      "prompt": "`..` representa:",
+      "options": [
+        "Archivo",
+        "Contenedor padre",
+        "Inicio",
+        "Comodín"
+      ],
+      "answer": 1,
+      "why": "Navega un nivel arriba."
+    },
+    {
+      "prompt": "Ruta calificada incluye:",
+      "options": [
+        "Unidad/proveedor",
+        "Solo nombre",
+        "Alias",
+        "Método"
+      ],
+      "answer": 0,
+      "why": "Reduce dependencia del contexto."
+    },
+    {
+      "prompt": "Get-Item obtiene:",
+      "options": [
+        "Todos los hijos",
+        "CSV",
+        "Proveedor",
+        "Elemento"
+      ],
+      "answer": 3,
+      "why": "Obtiene el objeto indicado."
+    },
+    {
+      "prompt": "Get-ChildItem:",
+      "options": [
+        "Ordena",
+        "Formatea",
+        "Enumera hijos",
+        "Mide"
+      ],
+      "answer": 2,
+      "why": "Enumera contenido."
+    },
+    {
+      "prompt": "Valor Registry suele ser:",
+      "options": [
+        "Ruta raíz",
+        "Propiedad",
+        "Unidad",
+        "Proveedor"
+      ],
+      "answer": 1,
+      "why": "Pertenece a la clave."
+    },
+    {
+      "prompt": "`*` coincide:",
+      "options": [
+        "Cero o más caracteres",
+        "Uno exacto",
+        "Solo números",
+        "Nada"
+      ],
+      "answer": 0,
+      "why": "Es un patrón flexible."
+    },
+    {
+      "prompt": "LiteralPath:",
+      "options": [
+        "Resuelve regex",
+        "Borra",
+        "Ordena",
+        "No interpreta comodines"
+      ],
+      "answer": 3,
+      "why": "Usa el texto exactamente."
+    },
+    {
+      "prompt": "Join-Path:",
+      "options": [
+        "Elimina",
+        "Exporta",
+        "Combina rutas",
+        "Garantiza existencia"
+      ],
+      "answer": 2,
+      "why": "Compone según reglas del proveedor."
+    },
+    {
+      "prompt": "Test-Path:",
+      "options": [
+        "Formatea",
+        "Comprueba ruta",
+        "Crea ruta",
+        "Ordena"
+      ],
+      "answer": 1,
+      "why": "Valida existencia o forma según parámetros."
+    },
+    {
+      "prompt": "Resolve-Path requiere normalmente:",
+      "options": [
+        "Coincidencia existente",
+        "Admin",
+        "CSV",
+        "GUI"
+      ],
+      "answer": 0,
+      "why": "Resuelve coincidencias reales."
+    },
+    {
+      "prompt": "Recurso junto al script usa:",
+      "options": [
+        "HOME fijo",
+        "C:",
+        "pwd siempre",
+        "PSScriptRoot"
+      ],
+      "answer": 3,
+      "why": "Es estable respecto al archivo del script."
+    },
+    {
+      "prompt": "Automatización portable:",
+      "options": [
+        "Eleva",
+        "Copia",
+        "Descubre plataforma/capacidad",
+        "Asume"
+      ],
+      "answer": 2,
+      "why": "Evita suposiciones de entorno."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/03-proveedores-rutas"
+}

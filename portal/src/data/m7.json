@@ -1,0 +1,274 @@
+{
+  "id": 7,
+  "slug": "07-scripts-confiables",
+  "name": "La forja de scripts confiables",
+  "mission": "Contoso heredó un archivo de comandos con rutas fijas, variables globales y mensajes que nadie puede automatizar. Tu misión es convertir el procedimiento en una herramienta predecible que valide entradas, devuelva objetos y explique su propio uso.",
+  "duration": "6–8 horas",
+  "level": "Intermedio",
+  "lesson": [
+    {
+      "title": "Microlección 1: Del procedimiento al contrato",
+      "body": "**Tiempo estimado:** 4 minutos\n\n## Resultado\n\nSepararás datos variables, lógica estable, efectos y resultados.\n\n## Libreto\n\n**0:00–0:45.** Guardar el historial en `.ps1` no crea una herramienta. Primero confirma\nque el procedimiento manual funciona y entiende cada paso.\n\n**0:45–1:35.** Marca qué cambia entre ejecuciones: rutas, filtros, destinos y formatos.\nEsos valores son candidatos a parámetros, no constantes escondidas.\n\n**1:35–2:25.** Define precondiciones, efectos permitidos, objeto de salida y errores.\nUn contrato observable es más importante que el orden accidental de las líneas.\n\n**2:25–3:15.** Conserva lectura, transformación y escritura en secciones distinguibles.\nAsí puedes probar la mayor parte sin tocar el sistema.\n\n**3:15–4:00.** Nombra el script con verbo aprobado y sustantivo singular. El nombre debe\ndecir qué entrega o qué operación realiza.\n\n**Comprobación:** ¿qué datos del procedimiento deben convertirse en parámetros?\n"
+    },
+    {
+      "title": "Microlección 2: Parámetros, tipos y valores predeterminados",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Resultado\n\nDiseñarás una interfaz explícita con `param()`.\n\n## Libreto\n\n**0:00–0:50.** Los parámetros convierten un archivo fijo en un comando. Decláralos al\ninicio y usa nombres completos y coherentes con PowerShell.\n\n**0:50–1:45.** Un tipo expresa intención y habilita conversión durante el enlace. Usa\n`[string]`, `[int]`, `[datetime]` o `[switch]` cuando reduzcan ambigüedad.\n\n**1:45–2:40.** `[Parameter(Mandatory)]` exige información sin inventar un valor. Un valor\npredeterminado sólo es apropiado si es seguro en todos los contextos.\n\n**2:40–3:35.** Prefiere parámetros con nombre. La posición ahorra caracteres, pero puede\nocultar errores al leer o modificar automatizaciones.\n\n**3:35–5:00.** Un `[switch]` representa presencia o ausencia. No declares booleanos que\nobliguen a escribir `-Option $true` cuando `-Option` comunica mejor.\n\n```powershell\nparam(\n  [Parameter(Mandatory)]\n  [string]$Path,\n  [ValidateRange(1,365)]\n  [int]$OlderThanDays = 30,\n  [switch]$Recurse\n)\n```\n\n**Comprobación:** ¿cuándo un valor predeterminado se convierte en riesgo?\n"
+    },
+    {
+      "title": "Microlección 3: Validar en la frontera",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Resultado\n\nRechazarás entradas inválidas antes de comenzar el trabajo.\n\n## Libreto\n\n**0:00–0:45.** Fallar pronto evita resultados parciales. La validación de parámetros se\nejecuta durante el enlace, antes del cuerpo principal.\n\n**0:45–1:40.** `ValidateSet` limita opciones conocidas; `ValidateRange` limita números;\n`ValidatePattern` comprueba forma y `ValidateScript` puede comprobar condiciones.\n\n**1:40–2:35.** No conviertas `ValidateScript` en una operación costosa o con efectos.\nValida forma y precondiciones; realiza el trabajo en el cuerpo.\n\n**2:35–3:30.** Distingue entrada inválida de fallo operativo. Una ruta inexistente es\ncontrato; perder acceso durante lectura es error de ejecución.\n\n**3:30–4:20.** El mensaje debe nombrar valor, regla y corrección. “Algo salió mal” no\npermite actuar.\n\n**4:20–5:00.** Prueba fronteras: mínimo, máximo, vacío, tipo incorrecto y recurso ausente.\n\n**Comprobación:** ¿qué validación usarías para formato, rango y conjunto cerrado?\n"
+    },
+    {
+      "title": "Microlección 4: Comportarse como un cmdlet",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Resultado\n\nUsarás parámetros comunes y splatting para crear llamadas legibles.\n\n## Libreto\n\n**0:00–0:50.** `[CmdletBinding()]` convierte el script en comando avanzado y agrega\nparámetros comunes como `-Verbose` y `-ErrorAction`.\n\n**0:50–1:40.** `Write-Verbose` explica decisiones sin contaminar la salida normal. El\nusuario decide cuándo verla con `-Verbose`.\n\n**1:40–2:30.** Splatting reúne parámetros en una tabla hash. Hace legibles llamadas\nlargas y permite agregar opciones condicionales sin construir texto ejecutable.\n\n**2:30–3:20.** No uses `Write-Host` para datos que otro comando necesita. Emite objetos\nal success stream y reserva mensajes para streams adecuados.\n\n**3:20–4:10.** Respeta `-ErrorAction` cuando sea posible. No captures toda excepción para\nocultarla o reemplazarla con texto.\n\n**4:10–5:00.** La próxima misión llevará este patrón a funciones avanzadas y módulos.\n\n**Comprobación:** ¿por qué splatting es más seguro que construir una cadena?\n"
+    },
+    {
+      "title": "Microlección 5: Ayuda, alcance y requisitos",
+      "body": "**Tiempo estimado:** 4 minutos\n\n## Resultado\n\nHarás que el script explique su contrato sin contaminar la sesión.\n\n## Libreto\n\n**0:00–0:50.** Ayuda basada en comentarios convierte `Get-Help ./Script.ps1 -Full` en\ndocumentación operativa. Incluye resumen, descripción, parámetros y ejemplos.\n\n**0:50–1:40.** Un ejemplo debe poder copiarse en laboratorio y mostrar resultado esperado,\nno sólo repetir la sintaxis.\n\n**1:40–2:30.** `#Requires` impide iniciar si falta versión o módulo. No instala ni corrige\nrequisitos; declara la precondición.\n\n**2:30–3:15.** Los scripts tienen alcance propio. Evita `global:` y dot sourcing como\nmecanismo rutinario: dejan estado después de terminar.\n\n**3:15–4:00.** Revisa la ayuda con `Get-Help`, no sólo leyendo comentarios.\n\n**Comprobación:** ¿qué problema resuelven ayuda, requisitos y alcance respectivamente?\n"
+    },
+    {
+      "title": "Microlección 6: Salida, efectos e idempotencia",
+      "body": "**Tiempo estimado:** 5 minutos\n\n## Resultado\n\nDiseñarás una herramienta que pueda componerse, repetirse y verificarse.\n\n## Libreto\n\n**0:00–0:50.** Todo lo emitido al success stream es salida. Texto de depuración accidental\npuede romper un CSV, una asignación o una prueba.\n\n**0:50–1:40.** Devuelve objetos con nombres, tipos y unidades estables. Formatea sólo en\nla interfaz humana que consume el resultado.\n\n**1:40–2:30.** Un script idempotente converge al estado deseado o produce la misma\nobservación al repetirse. Antes de cambiar, compara estado actual y esperado.\n\n**2:30–3:20.** Para efectos, diseña confirmación y `ShouldProcess` cuando corresponda.\nEsta misión utiliza sólo lectura; no simules seguridad con un switch casero.\n\n**3:20–4:10.** Usa `throw` para condiciones que impiden cumplir el contrato. Los códigos\nde salida interesan especialmente cuando un proceso externo invoca PowerShell.\n\n**4:10–5:00.** Prueba salida, error y repetición. “No lanzó error” no demuestra exactitud.\n\n**Comprobación:** ¿qué hace que un objeto sea un contrato mejor que texto formateado?\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1: Extraer el contrato",
+      "body": "## Objetivo\n\nConvertir una consulta rígida en el diseño de un script.\n\n```powershell\nGet-ChildItem '/var/log' -File -Recurse |\n  Where-Object LastWriteTime -lt (Get-Date).AddDays(-30)\n```\n\n1. Identifica ruta, antigüedad, recursión y extensión como decisiones.\n2. Define tipo, obligatoriedad, valor predeterminado y validación.\n3. Escribe `param()` sin copiar todavía la lógica.\n4. Define salida: ruta, bytes, última modificación y edad.\n5. Diseña casos para límites, ruta inexistente y extensión inválida.\n\n## Éxito\n\nEl contrato puede revisarse sin leer el cuerpo y ningún predeterminado amplía alcance.\n",
+      "path": "docs/misiones/07-scripts-confiables/laboratorios/lab-01-extraer-parametros.md"
+    },
+    {
+      "title": "Laboratorio 2: Tratar el script como comando",
+      "body": "## Objetivo\n\nDescubrir y componer `Get-StaleFileInventory.ps1`.\n\n```powershell\nGet-Help ./scripts/scriptcraft/Get-StaleFileInventory.ps1 -Full\n$items = ./scripts/scriptcraft/Get-StaleFileInventory.ps1 -Path ./docs -OlderThanDays 1 -Extension '.md' -Recurse -Verbose\n$items | Get-Member\n$items | Measure-Object -Property LengthBytes -Sum\n```\n\n1. Confirma que ayuda y parámetros coinciden.\n2. Comprueba que `$items` sólo contiene objetos.\n3. Examina tipos y propiedades.\n4. Repite y compara conteo y rutas.\n\n## Éxito\n\n`Write-Verbose` no contamina salida y dos lecturas equivalentes producen el mismo conjunto.\n",
+      "path": "docs/misiones/07-scripts-confiables/laboratorios/lab-02-ayuda-salida.md"
+    },
+    {
+      "title": "Laboratorio 3: Probar las fronteras",
+      "body": "## Objetivo\n\nDemostrar que entradas inválidas fallan antes del recorrido.\n\n1. Ejecuta con `-OlderThanDays 0` y `366`.\n2. Usa una ruta inexistente.\n3. Usa `-Extension txt` sin punto.\n4. Ejecuta una ruta válida con `-OlderThanDays 1`.\n5. Registra tipo de error, parámetro y mensaje.\n\n## Éxito\n\nLas entradas inválidas son rechazadas por enlace de parámetros. La válida emite objetos\no una colección vacía, ambas respuestas automatizables.\n",
+      "path": "docs/misiones/07-scripts-confiables/laboratorios/lab-03-fronteras.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "¿Qué es primero?",
+      "options": [
+        "Firma",
+        "Formato",
+        "Procedimiento entendido",
+        "Global"
+      ],
+      "answer": 2,
+      "why": "Automatiza una tarea comprendida."
+    },
+    {
+      "prompt": "¿Dónde se declaran parámetros?",
+      "options": [
+        "param()",
+        "catch",
+        "format",
+        "data"
+      ],
+      "answer": 0,
+      "why": "`param()` define la interfaz."
+    },
+    {
+      "prompt": "¿Qué expresa `[string]`?",
+      "options": [
+        "Tipo",
+        "Alcance",
+        "Salida",
+        "Transporte"
+      ],
+      "answer": 0,
+      "why": "El tipo reduce ambigüedad."
+    },
+    {
+      "prompt": "¿Cuándo usar Mandatory?",
+      "options": [
+        "Nunca",
+        "Para verbose",
+        "Si no hay valor seguro",
+        "Siempre"
+      ],
+      "answer": 2,
+      "why": "Obliga al usuario a decidir."
+    },
+    {
+      "prompt": "¿Qué representa `[switch]`?",
+      "options": [
+        "Error",
+        "Número",
+        "Presencia/ausencia",
+        "Ruta"
+      ],
+      "answer": 2,
+      "why": "El switch expresa una opción presente."
+    },
+    {
+      "prompt": "¿Qué limita 1–365?",
+      "options": [
+        "ValidateSet",
+        "ValidateRange",
+        "ValidatePattern",
+        "Alias"
+      ],
+      "answer": 1,
+      "why": "`ValidateRange` limita números."
+    },
+    {
+      "prompt": "¿Qué limita opciones conocidas?",
+      "options": [
+        "ValidateScript",
+        "throw",
+        "exit",
+        "ValidateSet"
+      ],
+      "answer": 3,
+      "why": "`ValidateSet` declara opciones."
+    },
+    {
+      "prompt": "¿Cuándo valida un atributo?",
+      "options": [
+        "Al exportar",
+        "Nunca",
+        "Tras formatear",
+        "En enlace"
+      ],
+      "answer": 3,
+      "why": "Falla antes del cuerpo."
+    },
+    {
+      "prompt": "¿Qué agrega `CmdletBinding`?",
+      "options": [
+        "Archivos",
+        "Globales",
+        "Parámetros comunes",
+        "Credenciales"
+      ],
+      "answer": 2,
+      "why": "Habilita comportamiento avanzado."
+    },
+    {
+      "prompt": "¿Para qué sirve `Write-Verbose`?",
+      "options": [
+        "Datos",
+        "Diagnóstico opcional",
+        "CSV",
+        "retorno"
+      ],
+      "answer": 1,
+      "why": "Informa sólo cuando se solicita."
+    },
+    {
+      "prompt": "¿Qué mejora splatting?",
+      "options": [
+        "Llamadas parametrizadas",
+        "Globales",
+        "formato",
+        "Cadenas ejecutables"
+      ],
+      "answer": 0,
+      "why": "Separa parámetros de la llamada."
+    },
+    {
+      "prompt": "¿Cómo devolver datos?",
+      "options": [
+        "Format-Table",
+        "Read-Host",
+        "Write-Host",
+        "Objetos"
+      ],
+      "answer": 3,
+      "why": "Los objetos preservan estructura."
+    },
+    {
+      "prompt": "¿Cómo consultar ayuda del script?",
+      "options": [
+        "import",
+        "Get-Help ruta",
+        "type",
+        "ping"
+      ],
+      "answer": 1,
+      "why": "`Get-Help` interpreta la ayuda comentada."
+    },
+    {
+      "prompt": "¿Qué hace `#Requires`?",
+      "options": [
+        "Instala",
+        "Declara precondición",
+        "Firma",
+        "borra"
+      ],
+      "answer": 1,
+      "why": "Evita iniciar sin requisitos."
+    },
+    {
+      "prompt": "Alcance predeterminado del script:",
+      "options": [
+        "Script",
+        "Remoto",
+        "Registro",
+        "Global"
+      ],
+      "answer": 0,
+      "why": "El estado queda aislado."
+    },
+    {
+      "prompt": "Riesgo de dot sourcing:",
+      "options": [
+        "Sin ayuda",
+        "JSON",
+        "Sin salida",
+        "Estado en sesión actual"
+      ],
+      "answer": 3,
+      "why": "Ejecuta en el alcance actual."
+    },
+    {
+      "prompt": "¿Dónde formatear?",
+      "options": [
+        "param",
+        "Dentro del contrato",
+        "En consumidor final",
+        "Al validar"
+      ],
+      "answer": 2,
+      "why": "El consumidor decide la vista."
+    },
+    {
+      "prompt": "Idempotencia significa:",
+      "options": [
+        "Aleatorio",
+        "Repetición convergente/predecible",
+        "Global",
+        "paralelo"
+      ],
+      "answer": 1,
+      "why": "Repetir no produce deriva inesperada."
+    },
+    {
+      "prompt": "¿Cuándo usar throw?",
+      "options": [
+        "Para cada verbose",
+        "Formato",
+        "comentario",
+        "Contrato imposible"
+      ],
+      "answer": 3,
+      "why": "Señala que no se cumplirá el contrato."
+    },
+    {
+      "prompt": "Mejor prueba:",
+      "options": [
+        "Sólo sintaxis",
+        "Sólo ayuda Consulta [respuestas](respuestas.md) después",
+        "Sólo éxito",
+        "Éxito, fronteras y fallos"
+      ],
+      "answer": 3,
+      "why": "Las fronteras revelan defectos."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/07-scripts-confiables"
+}

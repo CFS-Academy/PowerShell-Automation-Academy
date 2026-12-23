@@ -1,0 +1,274 @@
+{
+  "id": 1,
+  "slug": "01-despertar-consola",
+  "name": "El despertar de la consola",
+  "mission": "Contoso administra cientos de equipos mediante interfaces gráficas, procedimientos copiados y conocimiento tribal. Cada técnico obtiene resultados distintos. Tu misión es reconstruir cómo nació PowerShell y aprender su lenguaje de descubrimiento para administrar sin depender de memoria, búsquedas improvisadas o clics irrepetibles.",
+  "duration": "4–6 horas",
+  "level": "Inicial",
+  "lesson": [
+    {
+      "title": "Microlección 1: Antes de PowerShell",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nLas interfaces gráficas facilitan tareas individuales, pero ocultan el procedimiento.\nLos shells de texto tradicionales componían texto; administrar sistemas heterogéneos\nexigía herramientas y formatos diferentes.\n\n## Libreto para microvideo\n\nAbre con un administrador repitiendo veinte clics en cien servidores. Retrocede a\narchivos por lotes, VBScript, WMI y utilidades con sintaxis propia. El problema no era\nla ausencia de herramientas, sino la falta de un lenguaje administrativo coherente.\nContrasta “sé dónde hacer clic” con “puedo describir, revisar y repetir la operación”.\nCierra: la escala convierte una comodidad gráfica en un riesgo operativo.\n\n## Comprobación rápida\n\n¿Por qué una GUI no es enemiga? Porque es excelente para explorar y realizar tareas\npuntuales; la dificultad aparece cuando debe repetirse, auditarse o delegarse.\n"
+    },
+    {
+      "title": "Microlección 2: De Monad a una plataforma administrativa",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nLa visión que comenzó como Monad propuso automatización administrativa coherente,\ncomponible y orientada a objetos. PowerShell reúne shell, lenguaje y plataforma.\n\n## Libreto para microvideo\n\nPresenta el “Monad Manifesto” como respuesta a la complejidad administrativa de\nWindows. Explica el cambio decisivo: transportar objetos .NET con propiedades y\nmétodos, no solo líneas de texto. Conecta consola interactiva, scripts y administración\nde configuración. Señala su evolución posterior a proyecto abierto y multiplataforma.\nCierra: el mismo conocimiento sirve para investigar una vez y automatizar después.\n\n## Comprobación rápida\n\n¿Qué tres dimensiones reúne PowerShell? Shell de comandos, lenguaje de scripting y\nplataforma de automatización/configuración.\n"
+    },
+    {
+      "title": "Microlección 3: La gramática Verbo-Sustantivo",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nLos cmdlets usan nombres predecibles: el verbo expresa la acción y el sustantivo el\nrecurso. Los parámetros describen opciones; los argumentos aportan valores.\n\n## Libreto para microvideo\n\nDesarma `Get-Service -Name Spooler`. `Get` consulta, `Service` identifica el\nrecurso, `-Name` es parámetro y `Spooler` su argumento. Explica verbos aprobados,\nPascalCase y sustantivo singular. Muestra que la sintaxis revela parámetros obligatorios,\nopcionales, tipos y conjuntos compatibles. Introduce parámetros comunes. Cierra:\nleer un comando es leer una oración administrativa estructurada.\n\n## Ejemplo\n\n`Restart-Service -Name Spooler -WhatIf` contiene intención de cambio y simulación.\nNo lo ejecutes en un sistema real sin comprender impacto y permisos.\n\n## Comprobación rápida\n\nEn `Get-Process -Name pwsh`, ¿qué representa `pwsh`? El argumento del parámetro\n`-Name`.\n"
+    },
+    {
+      "title": "Microlección 4: Get-Help — comprender",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\n`Get-Help` convierte la consola en un sistema de aprendizaje: explica propósito,\nsintaxis, parámetros, entradas, salidas, notas y ejemplos.\n\n## Libreto para microvideo\n\nEmpieza con un comando desconocido. Ejecuta `Get-Help Get-Service`, después\n`-Examples`, `-Full` y `-Parameter Name`. Explica corchetes y conjuntos de\nparámetros sin intentar memorizar símbolos. Presenta `about_*` para conceptos.\nAclara que `Update-Help` actualiza contenido local y `-Online` abre documentación\nvigente. Cierra: ayuda primero, privilegios después, ejecución al final.\n\n## Comprobación rápida\n\n¿Cuál es la consulta más enfocada para estudiar un parámetro?\n`Get-Help <Comando> -Parameter <Nombre>`.\n"
+    },
+    {
+      "title": "Microlección 5: Get-Command — descubrir",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\n`Get-Command` descubre las capacidades disponibles en la sesión por nombre, verbo,\nsustantivo, módulo, tipo y parámetros.\n\n## Libreto para microvideo\n\nPlantea “necesito administrar servicios” sin buscar una receta web. Usa\n`Get-Command -Noun Service`, luego `-Verb Get` y comodines como\n`Get-Command *Event*`. Examina `CommandType`, `Source` y `Version`. Advierte\nque alias, funciones, cmdlets y aplicaciones pueden compartir nombre; `-All` ayuda\na detectar precedencia. Conecta el comando hallado con `Get-Help`. Cierra:\ndescubrir localmente respeta módulos y versiones realmente instalados.\n\n## Comprobación rápida\n\n¿Cómo buscarías comandos de consulta relacionados con procesos?\n`Get-Command -Verb Get -Noun *Process*`.\n"
+    },
+    {
+      "title": "Microlección 6: Get-Member — ver los objetos",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\n`Get-Member` muestra el tipo, las propiedades y los métodos de los objetos que\ncirculan por el pipeline. Es el puente entre ejecutar comandos y razonar con datos.\n\n## Libreto para microvideo\n\nEjecuta `Get-Process | Get-Member`. Destaca `TypeName`, propiedades como\n`Name` e `Id`, y métodos. Compara visualización con objeto: la tabla solo muestra\nuna selección, no toda la información disponible. Usa `-MemberType Property` y\n`-Name *Time*`. Conecta descubrimiento: `Get-Command` encuentra, `Get-Help`\nexplica y `Get-Member` revela lo recibido. Cierra: el pipeline transporta objetos,\nla pantalla solo presenta una vista.\n\n## Comprobación rápida\n\n¿Por qué no debes diseñar automatización copiando columnas visibles? Porque el objeto\npuede contener propiedades diferentes o adicionales que deben explorarse explícitamente.\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1: Investigar sin memorizar",
+      "body": "## Objetivo\n\nEncontrar y comprender comandos de consulta para servicios, procesos y eventos.\n\n## Actividades\n\n1. Lista comandos cuyo sustantivo contenga `Service`.\n2. Filtra los que usen el verbo `Get`.\n3. Identifica tipo, módulo y versión de `Get-Service`.\n4. Consulta ejemplos y ayuda del parámetro `-Name`.\n5. Repite el recorrido para procesos.\n6. Busca artículos conceptuales mediante `Get-Help about_*`.\n\n## Evidencia\n\nRegistra necesidad, consulta usada, candidatos encontrados, comando elegido y razón.\n\n## Aceptación\n\nEl estudiante puede resolver un recurso no ensayado sin recibir el nombre del comando.\n",
+      "path": "docs/misiones/01-despertar-consola/laboratorios/lab-01-investigar-sin-memorizar.md"
+    },
+    {
+      "title": "Laboratorio 2: Anatomía y sintaxis",
+      "body": "## Objetivo\n\nInterpretar comandos antes de ejecutarlos.\n\n## Actividades\n\n1. Descompón cinco comandos en verbo, sustantivo, parámetros y argumentos.\n2. Obtén la sintaxis de cada uno con `Get-Command -Syntax`.\n3. Marca elementos opcionales, tipos esperados y conjuntos de parámetros.\n4. Localiza un parámetro común y uno específico.\n5. Compara un comando de consulta con uno de cambio.\n6. Verifica si el segundo admite `-WhatIf` sin ejecutarlo.\n\n## Evidencia\n\nEntrega una tabla y explica por qué dos parámetros de conjuntos diferentes no siempre\npueden combinarse.\n\n## Aceptación\n\nNinguna afirmación sobre sintaxis depende únicamente del aspecto visual del ejemplo.\n",
+      "path": "docs/misiones/01-despertar-consola/laboratorios/lab-02-anatomia-sintaxis.md"
+    },
+    {
+      "title": "Laboratorio 3: Objetos administrativos",
+      "body": "## Objetivo\n\nExplorar la estructura real de resultados administrativos.\n\n## Actividades\n\n1. Envía `Get-Process` a `Get-Member`.\n2. Registra el primer `TypeName`.\n3. Lista solo propiedades.\n4. Busca miembros relacionados con nombre, identificador y tiempo.\n5. Compara propiedades descubiertas con columnas visibles.\n6. Ejecuta `Get-DiscoveryInventory.ps1` sobre tres comandos seguros.\n\n    ./scripts/discovery/Get-DiscoveryInventory.ps1 -CommandName Get-Process,Get-Service,Get-Date\n\n## Evidencia\n\nEntrega el inventario y explica la diferencia entre objeto y representación.\n\n## Aceptación\n\nEl estudiante identifica al menos una propiedad útil que la vista predeterminada no\nmuestra y no invoca métodos que cambien estado.\n",
+      "path": "docs/misiones/01-despertar-consola/laboratorios/lab-03-objetos-administrativos.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "PowerShell reúne:",
+      "options": [
+        "GUI/BIOS/SQL",
+        "Solo consola",
+        "Solo scripts",
+        "Shell/lenguaje/plataforma"
+      ],
+      "answer": 3,
+      "why": "Integra shell, lenguaje y plataforma de automatización."
+    },
+    {
+      "prompt": "El pipeline transporta principalmente:",
+      "options": [
+        "Solo texto",
+        "Teclas",
+        "Objetos .NET",
+        "Capturas"
+      ],
+      "answer": 2,
+      "why": "Los objetos conservan tipo, propiedades y métodos."
+    },
+    {
+      "prompt": "En `Get-Service`, `Get` es:",
+      "options": [
+        "Argumento",
+        "Verbo",
+        "Sustantivo",
+        "Parámetro"
+      ],
+      "answer": 1,
+      "why": "Describe la acción."
+    },
+    {
+      "prompt": "En el mismo comando, `Service` es:",
+      "options": [
+        "Sustantivo",
+        "Verbo",
+        "Alias",
+        "Método"
+      ],
+      "answer": 0,
+      "why": "Identifica el recurso."
+    },
+    {
+      "prompt": "En `-Name Spooler`, `-Name` es:",
+      "options": [
+        "Argumento",
+        "Módulo",
+        "Objeto",
+        "Parámetro"
+      ],
+      "answer": 3,
+      "why": "Nombra una opción del comando."
+    },
+    {
+      "prompt": "`Spooler` es:",
+      "options": [
+        "Método",
+        "Pipeline",
+        "Argumento",
+        "Verbo"
+      ],
+      "answer": 2,
+      "why": "Es el valor entregado al parámetro."
+    },
+    {
+      "prompt": "Los verbos aprobados favorecen:",
+      "options": [
+        "Licencia",
+        "Predictibilidad",
+        "Cifrado",
+        "Red"
+      ],
+      "answer": 1,
+      "why": "Facilitan descubrir y anticipar nombres."
+    },
+    {
+      "prompt": "Para listar verbos aprobados:",
+      "options": [
+        "Get-Verb",
+        "Get-Noun",
+        "Show-Verb",
+        "Find-Action"
+      ],
+      "answer": 0,
+      "why": "Devuelve los verbos reconocidos."
+    },
+    {
+      "prompt": "Para ejemplos:",
+      "options": [
+        "Get-Member",
+        "Get-Date",
+        "Clear-Host",
+        "Get-Help X -Examples"
+      ],
+      "answer": 3,
+      "why": "Enfoca la ayuda en ejemplos."
+    },
+    {
+      "prompt": "La ayuda conceptual comienza normalmente por:",
+      "options": [
+        "info_",
+        "learn_",
+        "about_",
+        "help_"
+      ],
+      "answer": 2,
+      "why": "Los temas conceptuales usan nombres `about_*`."
+    },
+    {
+      "prompt": "Para ayuda de un parámetro:",
+      "options": [
+        "-SyntaxOnly",
+        "-Parameter",
+        "-MemberType",
+        "-Module"
+      ],
+      "answer": 1,
+      "why": "Solicita la ayuda específica."
+    },
+    {
+      "prompt": "Get-Command descubre:",
+      "options": [
+        "Comandos disponibles",
+        "Solo servicios",
+        "PDF",
+        "Contraseñas"
+      ],
+      "answer": 0,
+      "why": "Examina capacidades de la sesión."
+    },
+    {
+      "prompt": "Filtrar por recurso usa normalmente:",
+      "options": [
+        "-Argument",
+        "-Online",
+        "-Full",
+        "-Noun"
+      ],
+      "answer": 3,
+      "why": "El sustantivo representa el recurso."
+    },
+    {
+      "prompt": "CommandType distingue:",
+      "options": [
+        "CPU",
+        "Región",
+        "Alias/función/cmdlet/aplicación",
+        "Usuario"
+      ],
+      "answer": 2,
+      "why": "Evita tratar todos los comandos como cmdlets."
+    },
+    {
+      "prompt": "Source ayuda a conocer:",
+      "options": [
+        "IP siempre",
+        "Procedencia/módulo",
+        "Contraseña",
+        "SLA"
+      ],
+      "answer": 1,
+      "why": "Permite verificar origen y versión."
+    },
+    {
+      "prompt": "Get-Member muestra:",
+      "options": [
+        "Tipo y miembros",
+        "Solo ayuda",
+        "Solo sintaxis",
+        "Historial"
+      ],
+      "answer": 0,
+      "why": "Revela estructura del objeto."
+    },
+    {
+      "prompt": "Una propiedad representa normalmente:",
+      "options": [
+        "Clic",
+        "Módulo",
+        "Alias",
+        "Dato del objeto"
+      ],
+      "answer": 3,
+      "why": "Describe un valor observable."
+    },
+    {
+      "prompt": "La vista predeterminada:",
+      "options": [
+        "Cambia estado",
+        "No usa formato",
+        "Puede ocultar propiedades",
+        "Es el objeto completo"
+      ],
+      "answer": 2,
+      "why": "El formato es una selección para presentación."
+    },
+    {
+      "prompt": "Antes de automatizar conviene:",
+      "options": [
+        "Copiar",
+        "Comprender y verificar",
+        "Elevar permisos",
+        "Reiniciar"
+      ],
+      "answer": 1,
+      "why": "La repetición segura comienza con un procedimiento entendido."
+    },
+    {
+      "prompt": "Ante un comando desconocido:",
+      "options": [
+        "Descubrir y leer ayuda",
+        "Ejecutar como admin",
+        "Ignorar sintaxis",
+        "Cambiar producción"
+      ],
+      "answer": 0,
+      "why": "Reduce suposiciones antes de cualquier efecto."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/01-despertar-consola"
+}

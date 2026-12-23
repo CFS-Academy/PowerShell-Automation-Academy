@@ -1,0 +1,274 @@
+{
+  "id": 4,
+  "slug": "04-informes-formatos",
+  "name": "La fábrica de informes",
+  "mission": "Fabrikam produce cuatro informes con cifras distintas a partir del mismo inventario. Tu misión es diseñar un modelo de datos único y entregar vistas para consola, análisis, integración y archivo sin mezclar transformación, formato y serialización.",
+  "duration": "5–7 horas",
+  "level": "Intermedio",
+  "lesson": [
+    {
+      "title": "Microlección 1: Objeto, vista y texto",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nUn objeto conserva estructura; una vista decide qué mostrar; texto y archivos son\nrepresentaciones con pérdida o transformación potencial.\n\n## Libreto para microvideo\n\nMuestra el mismo proceso con `Get-Member`, `Format-Table` y `Out-String`. Explica que\nlas vistas predeterminadas ocultan propiedades sin eliminarlas. Tras `Format-*` viajan\nobjetos internos de formato; tras `Out-String`, texto. Dibuja una bifurcación:\nobjetos hacia exportación y objetos hacia pantalla. Cierra identificando el tipo en\ncada frontera.\n\n## Comprobación rápida\n\n¿`Format-List *` descubre el contrato completo? Muestra más propiedades, pero\n`Get-Member` sigue siendo la herramienta para tipo y miembros.\n"
+    },
+    {
+      "title": "Microlección 2: Propiedades calculadas y unidades",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nUna propiedad calculada convierte datos técnicos en un contrato claro mediante\n`Name`/`Label` y `Expression`, conservando un tipo adecuado.\n\n## Libreto para microvideo\n\nConvierte bytes a GB con una tabla hash en `Select-Object`. Nombra `MemoryGB`, redondea\nsolo para presentación y conserva el valor original si se analizará después. Trata\nfechas como DateTime internamente y usa formato ISO 8601 en fronteras. Evita incluir\nunidad solo en una etiqueta ambigua. Cierra: calcula una vez en el modelo, presenta\nmuchas veces.\n\n## Comprobación rápida\n\n¿Por qué no convertir todo a cadenas pronto? Se pierde ordenamiento, medición y\ncomparación por tipo.\n"
+    },
+    {
+      "title": "Microlección 3: Formato para humanos",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\n`Format-Table` favorece comparación horizontal; `Format-List` detalle vertical;\n`Format-Wide` identificación compacta. El ancho del host puede truncar.\n\n## Libreto para microvideo\n\nPresenta diez columnas en una terminal estrecha. Selecciona solo las necesarias,\ncompara tabla y lista, y explica `-AutoSize` y `-Wrap` con sus costos. Menciona vistas\npredeterminadas y `Format.ps1xml` sin convertirlo aún en objetivo de autoría. Usa\n`Out-File` solo cuando el consumidor necesita texto. Cierra: una vista responde una\npregunta humana, no define el dato maestro.\n\n## Comprobación rápida\n\n¿Cuándo usar lista? Para pocos objetos con muchas propiedades o valores largos.\n"
+    },
+    {
+      "title": "Microlección 4: CSV, cultura y tipos",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nCSV representa filas planas y al reimportar entrega texto. Delimitador, codificación\ny cultura forman parte del contrato.\n\n## Libreto para microvideo\n\nExporta un modelo plano con encabezados estables. Reimporta y examina tipos. Compara\ncoma fija con `-UseCulture`; advierte que el consumidor debe conocer el delimitador.\nUsa ISO 8601 para fechas y números invariantes cuando el archivo cruza regiones.\nExplica `-NoClobber` y sobrescritura explícita. Cierra validando encabezados, filas y\nvalores, no solo apertura en Excel.\n\n## Comprobación rápida\n\n¿CSV conserva DateTime? No: debe reconstruirse o interpretarse desde texto.\n"
+    },
+    {
+      "title": "Microlección 5: JSON, CLIXML y HTML",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nJSON sirve para intercambio jerárquico, CLIXML preserva más metadatos de PowerShell y\nHTML entrega una presentación estática; ninguno es universal.\n\n## Libreto para microvideo\n\nSerializa el mismo modelo. En JSON aumenta `-Depth` conscientemente y vuelve a\nconvertir para revisar estructura. Con CLIXML explica rehidratación/deserialización y\nevita presentarlo como formato interoperable general. Con `ConvertTo-Html` agrega\ntítulo y fragmento CSS simple, sin insertar datos no confiables como código. Cierra\neligiendo por consumidor, estructura y fidelidad.\n\n## Comprobación rápida\n\n¿Qué riesgo tiene una profundidad JSON insuficiente? Objetos anidados pueden quedar\nrecortados o representados de forma incompleta.\n"
+    },
+    {
+      "title": "Microlección 6: Contrato y validación",
+      "body": "**Tiempo estimado:** 3–5 minutos\n\n## Idea central\n\nUn informe es una interfaz: necesita esquema, versión, origen, momento, unidades y\npruebas de ida y vuelta.\n\n## Libreto para microvideo\n\nDefine campos obligatorios, tipos internos, representación externa y valores nulos.\nAñade `SchemaVersion` y `GeneratedAtUtc`. Exporta, reimporta y valida cantidad,\nencabezados, identificadores únicos y rangos. Compara totales con el origen. Guarda\ndatos y vista por separado. Cierra: un archivo generado no está terminado hasta que\notro proceso pueda confiar en él.\n\n## Comprobación rápida\n\n¿Qué demuestra abrir un archivo? Solo legibilidad visual, no conformidad del contrato.\n"
+    }
+  ],
+  "labs": [
+    {
+      "title": "Laboratorio 1: Modelo canónico",
+      "body": "## Objetivo\n\nConvertir datos importados en objetos tipados y documentados.\n\n## Actividades\n\n1. Importa `datos/capacidad.csv`.\n2. Convierte bytes a Int64 y fecha a DateTimeOffset.\n3. Calcula UsedGB, CapacityGB y UsagePercent.\n4. Añade SchemaVersion y GeneratedAtUtc.\n5. Comprueba tipos con `Get-Member`.\n6. Conserva los bytes originales para auditoría.\n\n## Aceptación\n\nLas mediciones son numéricas, la fecha es inequívoca y cada unidad aparece en el\nnombre o contrato.\n",
+      "path": "docs/misiones/04-informes-formatos/laboratorios/lab-01-modelo-canonico.md"
+    },
+    {
+      "title": "Laboratorio 2: Un modelo, cuatro salidas",
+      "body": "## Objetivo\n\nGenerar consola, CSV, JSON y HTML desde el mismo modelo.\n\n## Actividades\n\n1. Diseña una tabla con Server, Environment, UsagePercent y ObservedAtUtc.\n2. Exporta CSV e importa de nuevo.\n3. Convierte a JSON y vuelve con `ConvertFrom-Json`.\n4. Crea HTML con título, tabla y fecha UTC.\n5. Compara información, tipos y estructura conservados.\n6. Completa una matriz: consumidor, fidelidad, portabilidad y validación.\n\n## Aceptación\n\nNinguna ruta de datos recibe objetos `Format-*` y las diferencias están explicadas.\n",
+      "path": "docs/misiones/04-informes-formatos/laboratorios/lab-02-vistas-serializaciones.md"
+    },
+    {
+      "title": "Laboratorio 3: Fábrica validada",
+      "body": "## Objetivo\n\nEjecutar y comprobar una generación multiformato.\n\n    ./scripts/reporting/New-CapacityReport.ps1 -InputPath ./docs/misiones/04-informes-formatos/laboratorios/datos/capacidad.csv -OutputDirectory ./artifacts/capacity\n\n## Actividades\n\n1. Ejecuta el script en una ruta nueva.\n2. Revisa el manifiesto de resultados.\n3. Reimporta CSV y JSON.\n4. Comprueba cuatro filas, esquema v1 y máximo 75%.\n5. Confirma que HTML contiene cuatro servidores.\n6. Repite sin `-Force` y verifica que protege artefactos existentes.\n\n## Aceptación\n\nLas tres salidas nacen del mismo modelo y las comprobaciones fallan ante divergencia.\n",
+      "path": "docs/misiones/04-informes-formatos/laboratorios/lab-03-fabrica-validada.md"
+    }
+  ],
+  "quiz": [
+    {
+      "prompt": "Vista predeterminada:",
+      "options": [
+        "Oculta sin eliminar propiedades",
+        "Elimina datos",
+        "CSV",
+        "JSON"
+      ],
+      "answer": 0,
+      "why": "La vista no cambia el objeto."
+    },
+    {
+      "prompt": "Format-Table devuelve:",
+      "options": [
+        "Objetos originales",
+        "CSV",
+        "HTML",
+        "Objetos de formato"
+      ],
+      "answer": 3,
+      "why": "Son instrucciones de presentación."
+    },
+    {
+      "prompt": "Out-String produce:",
+      "options": [
+        "XML",
+        "Tipos",
+        "Texto",
+        "Procesos"
+      ],
+      "answer": 2,
+      "why": "Materializa representación textual."
+    },
+    {
+      "prompt": "Propiedad calculada usa:",
+      "options": [
+        "User/Role",
+        "Name/Expression",
+        "Path/Value",
+        "Verb/Noun"
+      ],
+      "answer": 1,
+      "why": "Nombra y calcula el valor."
+    },
+    {
+      "prompt": "Unidad debe ser:",
+      "options": [
+        "Explícita",
+        "Supuesta",
+        "Secreta",
+        "Visual"
+      ],
+      "answer": 0,
+      "why": "Evita interpretación tácita."
+    },
+    {
+      "prompt": "Redondeo temprano puede:",
+      "options": [
+        "Añadir precisión",
+        "Conservar tipos",
+        "Validar",
+        "Alterar agregados"
+      ],
+      "answer": 3,
+      "why": "Introduce pérdida de precisión."
+    },
+    {
+      "prompt": "Format-List favorece:",
+      "options": [
+        "API",
+        "Cifrado",
+        "Detalle vertical",
+        "CSV"
+      ],
+      "answer": 2,
+      "why": "Da espacio a muchas propiedades."
+    },
+    {
+      "prompt": "AutoSize puede:",
+      "options": [
+        "Exportar",
+        "Esperar más datos",
+        "Preservar JSON",
+        "Crear tipos"
+      ],
+      "answer": 1,
+      "why": "Puede necesitar observar la colección."
+    },
+    {
+      "prompt": "Import-Csv entrega:",
+      "options": [
+        "Texto",
+        "Tipos originales siempre",
+        "Métodos",
+        "HTML"
+      ],
+      "answer": 0,
+      "why": "Requiere reconstrucción de tipos."
+    },
+    {
+      "prompt": "UseCulture afecta:",
+      "options": [
+        "JSON Depth",
+        "Tipo .NET",
+        "Fecha interna",
+        "Delimitador"
+      ],
+      "answer": 3,
+      "why": "Usa separador de la cultura."
+    },
+    {
+      "prompt": "Fecha interoperable:",
+      "options": [
+        "Solo hora",
+        "Captura",
+        "ISO 8601",
+        "Formato ambiguo"
+      ],
+      "answer": 2,
+      "why": "Reduce ambigüedad regional."
+    },
+    {
+      "prompt": "JSON conserva:",
+      "options": [
+        "Credenciales",
+        "Estructura de datos",
+        "Métodos .NET",
+        "Formato tabla"
+      ],
+      "answer": 1,
+      "why": "Representa campos y anidamiento."
+    },
+    {
+      "prompt": "Depth controla:",
+      "options": [
+        "Niveles serializados",
+        "Filas CSV",
+        "Ancho",
+        "Cultura"
+      ],
+      "answer": 0,
+      "why": "Limita serialización anidada."
+    },
+    {
+      "prompt": "CLIXML busca:",
+      "options": [
+        "HTML",
+        "Tabla",
+        "Solo texto",
+        "Fidelidad PowerShell"
+      ],
+      "answer": 3,
+      "why": "Conserva más metadatos del ecosistema."
+    },
+    {
+      "prompt": "ConvertTo-Html:",
+      "options": [
+        "Cifra",
+        "Reimporta tipos",
+        "Genera marcado",
+        "Abre navegador"
+      ],
+      "answer": 2,
+      "why": "Produce una cadena HTML."
+    },
+    {
+      "prompt": "SchemaVersion permite:",
+      "options": [
+        "DNS",
+        "Evolución explícita",
+        "Orden visual",
+        "Login"
+      ],
+      "answer": 1,
+      "why": "Hace compatibles cambios deliberados."
+    },
+    {
+      "prompt": "GeneratedAtUtc indica:",
+      "options": [
+        "Momento de generación",
+        "Modificación origen siempre",
+        "Usuario",
+        "CPU"
+      ],
+      "answer": 0,
+      "why": "Registra tiempo de producción."
+    },
+    {
+      "prompt": "Ida y vuelta significa:",
+      "options": [
+        "Copiar dos veces",
+        "Formatear",
+        "Imprimir",
+        "Exportar/reimportar/validar"
+      ],
+      "answer": 3,
+      "why": "Prueba el artefacto consumible."
+    },
+    {
+      "prompt": "Contrato incluye:",
+      "options": [
+        "Color",
+        "Ruta personal",
+        "Campos/tipos/unidades/nulos",
+        "Solo nombre"
+      ],
+      "answer": 2,
+      "why": "Define significado y restricciones."
+    },
+    {
+      "prompt": "Fuente canónica debe:",
+      "options": [
+        "Duplicarse",
+        "Alimentar todas las salidas",
+        "Ser HTML",
+        "Ser captura"
+      ],
+      "answer": 1,
+      "why": "Evita divergencia entre informes."
+    }
+  ],
+  "reference": "https://github.com/CFS-Academy/PowerShell-Automation-Academy/tree/main/docs/misiones/04-informes-formatos"
+}
